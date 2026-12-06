@@ -181,7 +181,15 @@ export function Explorer() {
         </p>
         <details className="mt-4">
           <summary className="inline-flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4">What if I don’t know my group?</summary>
-          <p className="measure mt-2">{blood101.find((b) => b.id === 'b101.find')?.text} Until then, you can still read, check your next date and register as “I don’t know yet”.</p>
+          {(() => {
+            const find = blood101.find((b) => b.id === 'b101.find');
+            return find ? (
+              <>
+                <p className="measure mt-2">{find.text} Until then, you can still read, check your next date and register as “I don’t know yet”.</p>
+                <SourceLine item={find} />
+              </>
+            ) : null;
+          })()}
         </details>
       </div>
     </Section>

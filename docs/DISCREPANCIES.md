@@ -167,3 +167,12 @@ the final domain. Create the 1200x630 image and set the URL at deploy time (Phas
 
 There is no app until Phase 3, so "Register" scrolls to the section saying registration is not open
 yet. `src/config/routes.ts` is the single place to change it.
+
+### D-22. "Red Cross" in source citations (Medium, owner decision)
+
+The hard rule says the words "Red Cross" never appear in the product UI. Two of the sources read
+are the Indian Red Cross Society and Australian Red Cross Lifeblood, and the page prints source names.
+**Default applied:** the page shows "IRCS (India)" and "Lifeblood (Australia)" and the URL, and the
+words "Red Cross" are absent from the built bundle (checked with grep). Docs may still use the full
+names. If you prefer the full names in citations (plain attribution, not an emblem), change the two
+`name` strings in `src/content/awareness.ts`.

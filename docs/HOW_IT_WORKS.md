@@ -1,6 +1,6 @@
 # How DonorLink works (plain language)
 
-Your cheat-sheet for explaining every rule and decision. Updated each phase. Phase 0 version.
+Your cheat-sheet for explaining every rule and decision. Updated each phase. Updated in Phase 1.
 
 ## The problem in one paragraph
 

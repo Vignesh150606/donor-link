@@ -14,7 +14,7 @@ can donate. The public demo will use fictional data.
 
 ## Run it (Windows PowerShell)
 
-You need Node 20 or newer and pnpm.
+You need Node 20.19 or newer (Vite 8 and ESLint 10 require it) and pnpm.
 
 ```powershell
 pnpm install

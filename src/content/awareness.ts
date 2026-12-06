@@ -45,8 +45,8 @@ export const SRC = {
   whoIndia: { name: 'WHO India: Blood, blood products and products of human origin', url: 'https://www.who.int/india/health-topics/blood-products' },
   whoFacts: { name: 'WHO fact sheet: Blood safety and availability (12 June 2026)', url: 'https://www.who.int/news-room/fact-sheets/detail/blood-safety-and-availability' },
   whoWho: { name: 'WHO: Who can give blood', url: 'https://www.who.int/campaigns/world-blood-donor-day/who-can-give-blood' },
-  ircsDonate: { name: 'Indian Red Cross Society: Donate blood (who can donate)', url: 'https://www.indianredcross.org/ircs/program/bloodbank/camps/' },
-  ircsBank: { name: 'Indian Red Cross Society: Blood services', url: 'https://www.indianredcross.org/program/bloodbank/' },
+  ircsDonate: { name: 'IRCS (India): Donate blood (who can donate)', url: 'https://www.indianredcross.org/ircs/program/bloodbank/camps/' },
+  ircsBank: { name: 'IRCS (India): Blood services', url: 'https://www.indianredcross.org/program/bloodbank/' },
   nbtcSlides: { name: 'Summary of the NBTC 2017 donor selection guideline (AFMC Pune slides)', url: 'https://www.slideshare.net/slideshow/blood-donor-selection-guidelines-2017/182369567' },
   nhsbtTypes: { name: 'NHS Blood and Transplant (UK): Blood types', url: 'https://www.blood.co.uk/why-give-blood/blood-types/' },
   nhsbtComponents: { name: 'NHS Blood and Transplant (UK): Blood components', url: 'https://www.blood.co.uk/why-give-blood/how-blood-is-used/blood-components/' },
@@ -56,11 +56,11 @@ export const SRC = {
   nhsbtSickle: { name: 'NHS Blood and Transplant (UK): Sickle cell', url: 'https://www.blood.co.uk/why-give-blood/demand-for-different-blood-types/sickle-cell/' },
   nhsbtDay: { name: 'NHS Blood and Transplant (UK): What happens on the day', url: 'https://www.blood.co.uk/the-donation-process/what-happens-on-the-day/' },
   nhsbtAfter: { name: 'NHS Blood and Transplant (UK): After your donation', url: 'https://www.blood.co.uk/the-donation-process/after-your-donation/' },
-  lbMaking: { name: 'Australian Red Cross Lifeblood: Making a donation', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/making-a-donation' },
-  lbDay: { name: 'Australian Red Cross Lifeblood: On the day', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/on-the-day' },
-  lbAfter: { name: 'Australian Red Cross Lifeblood: Prepare and aftercare', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/making-a-donation/prepare-and-aftercare' },
-  lbMyths: { name: 'Australian Red Cross Lifeblood: What if...? (myth busting)', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/myth-busting' },
-  lbPlatelets: { name: 'Australian Red Cross Lifeblood: Platelets', url: 'https://www.lifeblood.com.au/health-professionals/products/blood-components/platelets' },
+  lbMaking: { name: 'Lifeblood (Australia): Making a donation', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/making-a-donation' },
+  lbDay: { name: 'Lifeblood (Australia): On the day', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/on-the-day' },
+  lbAfter: { name: 'Lifeblood (Australia): Prepare and aftercare', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/making-a-donation/prepare-and-aftercare' },
+  lbMyths: { name: 'Lifeblood (Australia): What if...? (myth busting)', url: 'https://www.lifeblood.com.au/donors/blood-plasma-platelets/myth-busting' },
+  lbPlatelets: { name: 'Lifeblood (Australia): Platelets', url: 'https://www.lifeblood.com.au/health-professionals/products/blood-components/platelets' },
   pib: { name: 'PIB: Government notifies DPDP Rules (14 Nov 2025)', url: 'https://www.pib.gov.in/PressReleasePage.aspx?PRID=2190014' },
   self: { name: 'DonorLink (this project)', url: '#how' },
 } satisfies Record<string, Source>;
@@ -124,7 +124,7 @@ export const blood101: Fact[] = [
 export const checks: (Fact & { key: string })[] = [
   { ...f('check.age', 'I am 18 to 65 years old.', [SRC.ircsDonate, SRC.whoWho]), key: 'age' },
   { ...f('check.weight', 'I weigh at least 45 kg.', [SRC.ircsDonate], 'primary', {
-      note: 'The Indian Red Cross says 45 kg. WHO says at least 50 kg, and many blood banks ask for 50. The blood bank decides.',
+      note: 'IRCS says 45 kg. WHO says at least 50 kg, and many blood banks ask for 50. The blood bank decides.',
     }), key: 'weight' },
   { ...f('check.well', 'I feel well today and have no fever, cold or flu.', [SRC.ircsDonate, SRC.whoWho]), key: 'well' },
   { ...f('check.eat', 'I have eaten regular meals and drunk plenty of fluid today.', [SRC.nhsbtDay, SRC.lbAfter]), key: 'eat' },
@@ -135,7 +135,7 @@ export const checkExtras: Fact[] = [
     note: 'WHO lists 12.0 for women and 13.0 for men in many countries.',
   }),
   f('check.interval', 'Men wait 3 months and women 4 months between whole blood donations. If you prefer not to say, we use the longer wait.', [SRC.nbtcSlides], 'secondary', {
-    reviewNote: 'Sex-specific intervals come from a secondary summary of the NBTC 2017 guideline. The Indian Red Cross page says 3 months for everyone. A doctor must confirm.',
+    reviewNote: 'Sex-specific intervals come from a secondary summary of the NBTC 2017 guideline. IRCS page says 3 months for everyone. A doctor must confirm.',
     note: 'The calculator never counts fewer than 90 days (men) or 120 days (women).',
   }),
 ];
@@ -222,7 +222,7 @@ const q = (id: string, question: string, text: string, sources: Source[], status
 
 export const faqs: Faq[] = [
   q('faq.safe', 'Is it safe to donate?', 'Donating is done with new, sterile equipment used once, and staff watch you throughout. WHO also says every donation should be screened for infections before it is used.', [SRC.nhsbtDay, SRC.lbAfter, SRC.whoFacts]),
-  q('faq.paid', 'Will I be paid?', 'No. Donating is voluntary and unpaid, and that is the safest system for patients, says WHO. The Indian Red Cross collects blood only from voluntary donors.', [SRC.whoFacts, SRC.ircsBank]),
+  q('faq.paid', 'Will I be paid?', 'No. Donating is voluntary and unpaid, and that is the safest system for patients, says WHO. IRCS collects blood only from voluntary donors.', [SRC.whoFacts, SRC.ircsBank]),
   q('faq.often', 'How often can I donate?', 'Men wait about 3 months and women about 4 months between whole blood donations. Use the date calculator above.', [SRC.nbtcSlides], 'secondary', { reviewNote: 'Interval from a secondary summary of the NBTC 2017 guideline; a doctor must confirm.' }),
   q('faq.needles', 'I am scared of needles. What can I do?', 'Tell the team you are nervous. They check on you the whole time, and you can tell them immediately if something does not feel right. Many first-timers bring a friend.', [SRC.lbAfter, SRC.lbDay]),
   q('faq.meds', 'I take medicine. Can I still donate?', 'Maybe. Some medicines are fine and some mean a wait. Tell the doctor at the centre about everything you take, and they will decide.', [SRC.lbMyths, SRC.lbAfter]),
