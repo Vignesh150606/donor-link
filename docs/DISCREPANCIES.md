@@ -223,7 +223,7 @@ The brief asked for about 40 in the demo; Phase 2 shipped 24.
 
 ### D-31. A college account can claim an imported record if it knows the phone number (Medium)
 
-An imported donor is "awaiting confirmation". When someone signs in and registers with the same phone number, the server links the record to them. Anyone with a college account who knows an imported person's phone number could claim that record. Mitigation today: the claimant still has to tick every declaration and consent, and a coordinator sees the donor in the list and can block them. A stronger fix (a one-time code, or a coordinator confirming the claim) needs SMS or email, which are out of scope. Decision for the owner: accept for the campus prototype, or add a "coordinator confirms claim" step.
+An imported donor is "awaiting confirmation". When someone signs in and registers with the same phone number, the server links the record to them. Anyone with a college account who knows an imported person's phone number could claim that record. Mitigation today: the claimant still has to tick every declaration and consent, the claim is written to Activity as `import_confirmed` (tested), and a coordinator can block the donor. A stronger fix (a one-time code, or a coordinator confirming the claim) needs SMS or email, which are out of scope. Decision for the owner: QUESTIONS Q6 (default: accept for the campus prototype).
 
 ### D-32. Live screens that the API supports but the UI does not have (Medium)
 

@@ -388,6 +388,21 @@ describe('consent withdrawal and deletion', () => {
 });
 
 describe('CSV import and export', () => {
+  it('a claimed imported record becomes active and shows in Activity as import_confirmed (D-31)', async () => {
+    const { h, admin } = await setup();
+    await h.json('POST', '/api/admin/import', { cookie: admin, body: { csv: 'name,phone,blood_group\nImran,9822222222,B+', commit: true, attested: true } });
+    const cookie = await h.login('imran@college.example');
+    const res = await h.json('POST', '/api/donor', {
+      cookie,
+      body: { name: 'Imran', phone: '9822222222', bloodGroup: 'B+', sex: 'male', area: 'Hostel A', department: 'CSE', year: 2, lastDonationOn: '', declarations: { over18: true, weight: true, doctorDecides: true }, consents: { store: true, contact: true, notify: false } },
+    });
+    expect([200, 201]).toContain(res.status);
+    const row = await h.env.DB.prepare("SELECT state FROM donors WHERE phone = '+919822222222' OR phone = '9822222222'").first<{ state: string }>();
+    expect(row?.state).toBe('active');
+    const audit = await h.json('GET', '/api/admin/audit', { cookie: admin });
+    expect(audit.data.entries[0].action).toBe('import_confirmed');
+  });
+
   const csv = 'name,phone,blood_group,sex,area,year,last_donation_date\nAnil,98100 00001,O+,male,Hostel A,2,\nBad Phone,123,A+,,,,\nAnil Again,9810000001,O+,,,,\nBeth,9810000002,Z+,,,,\nCara,9810000003,AB-,female,Moon,,\nDev,9810000004,,,,,2026-12-20';
 
   it('previews every row with its error and imports nothing without a commit', async () => {
