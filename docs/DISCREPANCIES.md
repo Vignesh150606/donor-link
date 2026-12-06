@@ -1,0 +1,127 @@
+# Discrepancies, flaws and better approaches
+
+Where the brief and the evidence disagree, or where I think the plan has a hole. Each has evidence,
+impact and a recommendation. Written 2026-12-06.
+
+## D-01. "Calendar months with clamping" can be a day too early (High)
+
+**Evidence.** The NBTC summary says "three months (90 days)" and "four months (120 days)". 31 Jan
+2027 + 3 calendar months clamps to 30 Apr = 89 days; 1 Feb 2027 + 3 months = 1 May = 89 days
+(RESEARCH 1.3).
+**Impact.** A man who donated on 31 Jan would be shown as eligible on 30 Apr, a day before NBTC's
+90 days. That breaks "cooling-down donors are never contacted".
+**Recommendation.** Eligible on the later of calendar months and the day count. Default in QUESTIONS Q1.
+Also: the Drugs and Cosmetics Rules text (not read) may say 3 months for everyone, while NBTC says
+4 months for women. We follow the stricter.
+
+## D-02. "Verified domain facts" are only secondary-verified (High)
+
+**Evidence.** nbtc.naco.gov.in refused connections; the CDSCO FAQ I could open is about licensing.
+Interval, age, haemoglobin and weight match the brief, but only through a secondary slide deck.
+**Impact.** The brief calls them verified. They are consistent with it, not confirmed from the
+primary document.
+**Recommendation.** Treat as `secondary`, show "General guidance" wording, and put them first in
+NEEDS_HUMAN_REVIEW.md. If you can open the NBTC "Guidelines for Blood Donor Selection and Blood
+Donor Referral" (2017) on another network, a 10-minute check closes this.
+
+## D-03. "Someone needs blood every two seconds" has no India source (High)
+
+**Evidence.** Not on the WHO fact sheet or WHO India page; the one candidate source (US Red Cross)
+returned 403 and its claim is about the US. WHO India does say "approximately 14.6 million units
+annually", which gives one unit about every 2.16 seconds.
+**Impact.** The brief says "never show an unsourced number".
+**Recommendation.** Reword in units (QUESTIONS Q5), show the arithmetic, say it is an estimate.
+Also note the 14.6 million origin is disputed (Newslaundry 2026-03-02).
+
+## D-04. Other seed facts are unsourced or unsupported (Medium)
+
+"About 1 in 3 people need blood in their lifetime" and "most young Indians have never donated": no
+source found, recommend dropping. "Up to three lives": WHO only says "more than one patient", so use
+that. Shelf life (35-42 days red cells, about 5 days platelets) and the 8-10 minute donation: not
+read from any page; a UK dataset shows red cells at 28-49 days depending on process. See
+`awareness-sources.md`.
+
+## D-05. Sources disagree on several numbers (Medium)
+
+Haemoglobin (12.5 both vs WHO 12.0 F / 13.0 M), weight (45 vs 50 kg), tattoo wait (12 vs 6 months),
+tooth extraction (6 months vs 24 hours), after delivery (12 vs 9 months). Wording on the site uses
+ranges and "the doctor decides"; the table is in `awareness-sources.md` section H.
+
+## D-06. The binding limits are per invocation, not per day (High, design)
+
+**Evidence.** Free plan: 10 ms CPU (also for cron), 50 external subrequests, 50 D1 queries per
+invocation. Daily quotas are about 100x what 500 donors need (PLAN section 4).
+**Impact.** A naive "send to 40 donors" loop, or a handler with many small queries, fails on the
+free plan even though the daily budget is fine.
+**Recommendation.** `db.batch()` everywhere, push chunks of 25, cron capped at 25, browser-driven
+idempotent send calls. Measure real CPU on the first deploy (WebCrypto cost UNVERIFIED).
+
+## D-07. When the free quota runs out, `/api/*` returns 429 and the kill switch cannot help (Medium)
+
+**Evidence.** Billing page: Worker-routed requests get 429 after the free quota; they do not fall
+back to static assets.
+**Impact.** A `LIVE_MODE` flag stored in D1 cannot be read when the Worker is not running.
+**Recommendation.** Client-side degrade: any 429/5xx/1027 or network error on `/api/*` shows a
+"busy" banner linking to `/demo`. Keep the env-var fallback of the flag editable from the
+dashboard. Static pages and `/demo` are unaffected by design.
+
+## D-08. Push without payload (Medium, proposed simplification)
+
+**Evidence.** The brief already requires "Blood request: tap to view" with nothing else. Encryption
+(RFC 8291) is only needed to carry a payload.
+**Impact.** Dropping it removes the one hard crypto dependency from the Worker.
+**Risk.** Whether iOS displays payload-less pushes is UNVERIFIED. The Phase 4 device test decides;
+fallback is PushForge. iOS push will not be claimed until you confirm the test.
+
+## D-09. Emblem law also covers look-alikes and the words "Red Cross" (High)
+
+**Evidence.** Geneva Conventions Act 1960 s.12(a),(d),(e): red cross on white, **white cross on
+red**, and any design or wording so close it could be mistaken. Penalty text s.13: fine up to Rs 500
+and forfeiture (as printed; may be outdated).
+**Impact.** A crimson "+" button or a white-cross-on-red app icon is a risk even without the emblem
+itself.
+**Recommendation.** DESIGN.md bans any plus/cross glyph in any colour; use words ("Add") instead. The
+product UI never uses the words "Red Cross". The credit "SSN YRC" in the submission is for YRC to
+approve. Not legal advice.
+
+## D-10. DPDP: dates are secondary, and someone must be the fiduciary (Medium)
+
+**Evidence.** PIB (2025-11-14) confirms 18-month phasing, standalone consent notices, breach
+notification, 90-day response to rights requests and a published contact. The rule-by-rule dates
+(about 2027-05-13) come from law-firm summaries.
+**Impact.** A student project cannot be the accountable "data fiduciary". Real data needs a named
+college or YRC owner and a contact.
+**Recommendation.** Fictional data in the public submission (as you said). Real data only for named
+testers. Add to NEEDS_HUMAN_REVIEW.md.
+
+## D-11. A different project's `CLAUDE.md` sits in the parent folder (Low)
+
+`D:\Downloads\CLAUDE.md` is the Quest1 frame-detection brief. Claude Code loads it in any session
+under `D:\Downloads`, so it can leak into this one. DonorLink's own `CLAUDE.md` says to ignore it.
+**Recommendation.** Move one of the two folders so they do not share a parent.
+
+## D-12. Repo name mismatch (Low)
+
+Pasted snippet: remote `donor-link`. Brief: repo `donorlink`. Nothing pushed (QUESTIONS Q2).
+
+## D-13. A content test that only checks "has a URL" does not enforce "never show an unsourced number" (Medium)
+
+**Evidence.** Several links in this research could not be opened (NBTC, US Red Cross, npm).
+**Recommendation.** The test fails on status, not on link presence: only `primary` and `derived`
+render; `secondary` needs a `reviewNote` and a NEEDS_HUMAN_REVIEW entry (PLAN section 7).
+
+## D-14. Static-hosting details I could not confirm (Low)
+
+Minimum Wrangler version for `run_worker_first`, and precedence between SPA fallback and
+`run_worker_first` (affects what `/api/typo` returns). Tested first thing in Phase 2.
+
+## D-15. Prerendering is optional for WhatsApp previews (Low, simplification)
+
+Link previews read the static `index.html` meta tags and the share image. A plain SPA with correct
+tags already previews well. Prerender only if cheap (PLAN section 2).
+
+## D-16. A self-reported last-donation date can be wrong in the unsafe direction (Low)
+
+"Use the latest date of either" protects against over-reporting only. A donor who under-reports
+recency looks eligible. Mitigations: the declaration, the "unverified" badge, admin verification,
+and the doctor's final decision. Accepted risk, stated on the donor card.

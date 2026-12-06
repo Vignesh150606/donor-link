@@ -1,0 +1,19 @@
+# Assumptions
+
+Choices made without asking, so you can overrule them. Newest at the bottom. Phase 0 entries below.
+
+| ID | Assumption | Why | Phase |
+|---|---|---|---|
+| A-01 | One package, no monorepo; folders `src/domain`, `src/web`, `src/worker` | Simplest thing that keeps domain logic shared | 0 |
+| A-02 | Fonts are self-hosted WOFF2 (Young Serif, Atkinson Hyperlegible Next) | Offline, no third-party request, no IP leak | 0 |
+| A-03 | Push notifications carry **no payload**; the service worker shows fixed text | Brief requires content-free pushes; avoids payload encryption | 0 |
+| A-04 | Push chunk size 25 per invocation; daily cron capped at 25 | Free plan: 50 subrequests, 50 D1 queries, 10 ms CPU | 0 |
+| A-05 | Eligibility rule = later of calendar months (clamped) and 90/120 days; "prefer not to say" uses 4 months / 120 days | Brief's "unknown uses the longer interval"; stricter-of-two for safety | 0 |
+| A-06 | `donors.next_eligible_on` is a cache; the server recomputes before every send | Never trust a stored date for a safety rule | 0 |
+| A-07 | Session cookie `__Host-dl_session`, opaque random token, only its hash stored, 14-day sliding expiry | Revocable, no JWT in the browser | 0 |
+| A-08 | "Delete my data" hard-deletes the donor row, subscriptions, inbox; audit log keeps "deleted donor" in place of identity | DPDP erasure plus accountability for admin actions | 0 |
+| A-09 | Donors with unknown blood group are never targeted by requests | Brief; avoids wrong-group sends | 0 |
+| A-10 | Imported donors are `imported_unconfirmed`: no push, no request inbox, until they sign in and give consent | Brief; DPDP consent | 0 |
+| A-11 | English only until the buffer; all strings go through one dictionary from Phase 1 | Tamil is should-have; this makes it cheap | 0 |
+| A-12 | Default settings: interval men 3 months / women 4 months; min weight 45 kg; contact cap 1 per 72 h; quiet hours 22:00-07:00 IST; low-stock threshold 3 donors per group | From the brief; all editable in Settings | 0 |
+| A-13 | Public GitHub repo only if you say so; nothing is pushed by me | Outward-facing action | 0 |

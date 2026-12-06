@@ -1,0 +1,58 @@
+# How DonorLink works (plain language)
+
+Your cheat-sheet for explaining every rule and decision. Updated each phase. Phase 0 version.
+
+## The problem in one paragraph
+
+When someone on campus urgently needs blood, coordinators scroll through WhatsApp groups and
+spreadsheets. They do not know who has which blood group, who donated recently and must not be
+asked, who is nearby, or who answered. DonorLink keeps one tidy register, works out who is
+allowed to be asked, and tracks the answers.
+
+## The four parts
+
+1. **Awareness hub (home page).** Teaches a person with no background. Static: it needs no server,
+   works offline, and costs nothing at any traffic level.
+2. **Donor registry.** A student registers once with blood group, phone and area. Three separate
+   consents: store my details, let coordinators contact me, send me notifications.
+3. **Eligibility tracker.** Works out who can be asked now and who is cooling down.
+4. **Emergency requests.** Coordinators pick a group, see ranked eligible and compatible donors,
+   notify them, and watch the answers arrive.
+
+## Why these rules
+
+- **Cooling-down donors are never contacted.** The only medical rule the app enforces is the
+  waiting time between whole-blood donations. It is enforced on the server, so no screen or
+  coordinator can bypass it. Everything else is information; "the blood bank doctor decides."
+- **The waiting time.** Men wait 3 months and women 4 months (NBTC guideline, as read in a
+  secondary summary). We count "3 months" from the donation date but never earlier than 90 days, and
+  "4 months" never earlier than 120 days, because short months make calendar months a day shorter.
+  Example: donated 31 Jan 2027, man: calendar rule says 30 Apr, day rule says 1 May, so **1 May**.
+  If we cannot tell (prefer not to say), we use the longer wait.
+- **Who can receive whose blood.** Recipients need donors from a fixed list (O- can give to
+  everyone; AB+ can receive from everyone). The table is in code with a test for every pair. The
+  blood bank still does final matching.
+- **Push notifications carry no details.** Only "Blood request: tap to view". A lock screen can be
+  seen by anyone, and group or place could identify a patient. Details appear after you open the app.
+- **Fatigue limits.** At most one request per donor per 72 hours; quiet hours 22:00 to 07:00 IST;
+  Critical requests can break these only with an admin's confirmation.
+- **Static first.** The home page and the demo are plain files. Only login, donor records and
+  requests need a server. If the server fails or runs out of free quota, the awareness site and
+  demo keep working and the app shows a "busy" message.
+- **Free tier by design.** For 500 donors the daily limits are about 100 times more than needed. The
+  limits that matter are per request (10 ms CPU, 50 outgoing calls, 50 database queries), so sends
+  go in batches of 25.
+- **No Red Cross emblem.** Using the red cross, a look-alike, or the words "Red Cross" without
+  government approval is restricted by law, so the mark is a drop with linked loops and there is no
+  plus sign anywhere.
+- **Privacy.** 18+ only (so no children's data), only coordinators see details, deletion any time.
+  Aligned to India's DPDP Act and 2025 Rules; the college or YRC must name the accountable owner
+  before any real data is stored.
+
+## Things I would say honestly in the interview
+
+- The medical numbers come from a secondary summary of the NBTC guideline because the NBTC site
+  was unreachable; they need a doctor's check.
+- The "one unit every two seconds" line is my own arithmetic on WHO India's 14.6 million units,
+  and the 14.6 million figure itself is an estimate whose origin is disputed.
+- iPhone push is only claimed after a real-device test.
