@@ -14,11 +14,15 @@ export function Shell({ title, children, nav }: { title: string; children: React
       <header className="border-b border-charcoal/15 bg-paper">
         <div className="mx-auto flex min-h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5">
           <a href="/" className="flex min-h-11 items-center gap-2 no-underline"><Mark size={30} /><span className="font-display text-xl">{brand.name}</span></a>
-          <a href="/" className="btn btn-quiet">Home</a>
+          <nav aria-label="Site" className="flex items-center gap-2">
+            <a href={routes.demo} className="btn btn-quiet">Practice demo</a>
+            <a href="/" className="btn btn-quiet">Home</a>
+          </nav>
         </div>
         {nav}
       </header>
       <main id="live-main" className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-5">{children}</main>
+      <footer className="mx-auto max-w-6xl px-4 pb-10 text-sm sm:px-5"><a href={routes.privacy}>Privacy</a></footer>
     </>
   );
 }
@@ -30,7 +34,7 @@ export function Busy({ error }: { error?: ApiError }) {
       <h1 className="h3">The live app is busy or switched off</h1>
       <p className="mt-2">{error?.code === 'live_off' ? error.message : 'It cannot take requests right now. Please try again in a little while.'}</p>
       <p className="mt-2">Everything that teaches about blood still works, and so does the practice demo.</p>
-      <p className="mt-4 flex flex-wrap gap-2"><a className="btn btn-primary" href={routes.demo}>Try the demo</a><a className="btn btn-quiet" href="/">Read about blood donation</a></p>
+      <p className="mt-4 flex flex-wrap gap-2"><a className="btn btn-primary" href={routes.demo}>Try the practice demo</a><a className="btn btn-quiet" href="/">Read about blood donation</a></p>
     </section>
   );
 }

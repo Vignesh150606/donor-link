@@ -49,7 +49,7 @@ India page). 14.6 million / 31,557,600 seconds = one unit about every 2.2 second
 
 ## Q6. Claiming an imported donor record (Phase 3)
 
-Anyone with a college account who knows an imported person's phone number can register with it and take over that record (DISCREPANCIES D-31). The claim is written to Activity as `import_confirmed`, and a coordinator can block the donor.
+Anyone who can sign in and knows an imported person's phone number can register with it and take over that record (DISCREPANCIES D-31). The claim is written to Activity as `import_confirmed`, and a coordinator can block the donor.
 
 - **Default:** accept for the campus prototype and say so honestly in the interview.
 - Alternative: add a "coordinator confirms claim" step before the donor can be contacted.

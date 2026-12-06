@@ -16,13 +16,15 @@ if ('serviceWorker' in navigator && import.meta.env.PROD) {
   addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
 }
 
+const Privacy = lazy(() => import('./web/Privacy').then((m) => ({ default: m.Privacy })));
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root');
 createRoot(root).render(
   <StrictMode>
-    {isDemo || path === '/app' || path === '/admin' ? (
+    {isDemo || path === '/app' || path === '/admin' || path === routes.privacy ? (
       <Suspense fallback={<p className="p-6">Loading…</p>}>
-        {isDemo ? <DemoApp /> : path === '/app' ? <DonorApp /> : <AdminApp />}
+        {isDemo ? <DemoApp /> : path === '/app' ? <DonorApp /> : path === routes.privacy ? <Privacy /> : <AdminApp />}
       </Suspense>
     ) : (
       <App />

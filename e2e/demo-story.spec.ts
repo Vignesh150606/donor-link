@@ -4,9 +4,10 @@ import { expect, test } from '@playwright/test';
 // a content-free notification and says yes, the coordinator records the donation, and the donor
 // starts their waiting time.
 test('registration to marked donation', async ({ page }) => {
+  // The home page leads into the app; the practice demo is reached from inside the app (/demo is also a direct address).
   await page.goto('/');
-  await page.getByRole('link', { name: 'Try the demo' }).first().click();
-  await expect(page).toHaveURL(/\/demo$/);
+  await expect(page.getByRole('link', { name: 'Open the app' }).first()).toHaveAttribute('href', '/app');
+  await page.goto('/demo');
   await expect(page.getByRole('note')).toContainText('fictional');
 
   // 1. Zoya registers: B+, Hostel A, last donated long ago, all three choices on.

@@ -4,7 +4,7 @@ import type { Db } from './db';
 export interface Env {
   DB: Db;
   GOOGLE_CLIENT_ID: string;
-  /** Comma-separated, e.g. "college.example". */
+  /** "*" lets any Google account with a verified email sign in. Otherwise a comma-separated list of allowed email domains. */
   ALLOWED_EMAIL_DOMAINS: string;
   /** Comma-separated emails. Rechecked on every request, so removing one removes access at once. */
   ADMIN_EMAILS: string;

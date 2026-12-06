@@ -41,8 +41,8 @@ export function Hero() {
           <p className="mt-5 text-[clamp(1.25rem,1.1rem+0.8vw,1.5rem)] leading-snug">{clock.text} Someone on campus could be one of the people who help.</p>
           <UnitsClock />
           <div className="mt-8 flex flex-wrap gap-3">
-            <a className="btn btn-primary" href={routes.check}>Can I donate?</a>
-            <a className="btn btn-quiet" href={routes.register}>Register as a donor</a>
+            <a className="btn btn-primary" href={routes.app}>Open the app</a>
+            <a className="btn btn-quiet" href={routes.check}>Can I donate?</a>
           </div>
           <div className="mt-6 max-w-[56ch]">
             <SourceLine item={need} />

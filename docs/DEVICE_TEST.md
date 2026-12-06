@@ -7,10 +7,9 @@ service, and the service worker and offline page in desktop Chrome. I have **not
 ## Before you start (once)
 
 1. A deployed HTTPS address (first deploy is at `https://donorlink.<your-subdomain>.workers.dev`, printed by `wrangler deploy`).
-2. Google sign-in working: your OAuth client ID is set as the `GOOGLE_CLIENT_ID` secret, your college domain is in
-   `ALLOWED_EMAIL_DOMAINS`, your email is in `ADMIN_EMAILS`, and `LIVE_MODE` in `wrangler.jsonc` is `"on"` (then deploy again).
+2. Google sign-in working: your OAuth client ID is set as the `GOOGLE_CLIENT_ID` secret, `ALLOWED_EMAIL_DOMAINS` is `*` (any Google account) or lists your domain, your email is in `ADMIN_EMAILS`, and `LIVE_MODE` in `wrangler.jsonc` is `"on"` (then deploy again).
 3. VAPID keys are set as secrets (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`). See DEPLOY.md, "Web Push".
-4. Two phones: one Android with Chrome, one iPhone on iOS 16.4 or later. Two college Google accounts: one donor, one coordinator (admin).
+4. Two phones: one Android with Chrome, one iPhone on iOS 16.4 or later. Two Google accounts: one donor, one coordinator (admin).
    Use fictional data only for any name or number you type in public.
 
 ## Script (do each step on each phone)

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { routes } from '../config/routes';
 import { ApiError, api } from './api';
 import { Busy, panel } from './Shell';
 
@@ -57,6 +58,7 @@ export function SignIn({ onDone }: { onDone: () => void }) {
       <p className="mt-2">We use Google sign-in only to know who you are. We do not post anything or read your mail.</p>
       <div ref={holder} className="mt-4 min-h-11" />
       {message && <p role="alert" className="mt-3 font-semibold">{message}</p>}
+      <p className="mt-6">Want to look around first? <a href={routes.demo}>Try the practice demo</a>. Everyone in it is fictional and nothing is saved.</p>
     </section>
   );
 }

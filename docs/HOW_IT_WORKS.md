@@ -103,7 +103,7 @@ allowed to be asked, and tracks the answers.
 
 ## Phase 3: the live app (`/app`, `/admin`, `/api/*`)
 
-- **Sign-in.** Google gives the browser a signed token. The Worker checks the signature, who it is for (our client ID), expiry, a one-time nonce we issued, that the email is verified and from the college domain. Then it makes its own random session key, stores only its hash, and puts the key in a cookie the page's scripts cannot read.
+- **Sign-in.** Google gives the browser a signed token. The Worker checks the signature, who it is for (our client ID), expiry, a one-time nonce we issued, that the email is verified (and, if coordinators restrict it, on an allowed domain; today any Google account is allowed). Then it makes its own random session key, stores only its hash, and puts the key in a cookie the page's scripts cannot read.
 - **Every request is rechecked.** The user row and the admin list are read each time, so blocking a user or removing an admin email works on the very next click.
 - **Writes need a custom header** and the same origin, so another website cannot make your browser change data.
 - **Who sees what.** A donor can read only their own record and the requests sent to them. Phone numbers are visible to coordinators only. The export has no phone numbers and every cell that starts with `=`, `+`, `-` or `@` gets a quote in front so spreadsheets do not run it.
@@ -127,6 +127,14 @@ allowed to be asked, and tracks the answers.
 - **Limits.** One send is at most 25 donors (the "donors per send" setting), so at most 25 outgoing push calls, inside Cloudflare's free-plan limit of 50.
 - **Install and offline.** The app has a manifest (name, colours, icons) so it can be installed. The service worker saves only build-named files (scripts, styles, fonts) and nothing else. It never touches `/api/*`, which a test checks by looking inside the cache. If the network is down, a plain "You are offline" page shows.
 - **Honest limits.** Nothing has been received on a real phone yet (DEVICE_TEST.md). iPhone alerts need iOS 16.4 or later and the app added to the Home Screen; that is unverified. The "you can donate again" push (`eligible`) and the daily reminder job are not built.
+
+## Phase 5: front door, privacy and checks
+
+- **Home leads into the app.** The home page has one main button, "Open the app". The practice demo is linked from inside the app (the sign-in page and the app header), not from the home page, so a visitor is not asked to choose between two things.
+- **Any Google account.** Sign-in checks that Google vouches for the email address. It no longer checks the college domain (`ALLOWED_EMAIL_DOMAINS` is `*`). Coordinators are still a short list of emails kept in a secret (`ADMIN_EMAILS`), so a stranger cannot become one.
+- **Privacy page** (`/privacy`) says in plain words what is kept (name, phone, blood group, last donation date, choices), what is not (patient details, location, health records), who sees it, and how to leave. Google needs this address to publish the sign-in app.
+- **Accessibility checks.** An automated checker (axe) runs over every screen at laptop and phone width. It found nothing, and a self-test proves it can find problems. Manual checks with a screen reader are not done (docs/ACCESSIBILITY.md).
+- **Honest limits.** Nobody has finished a Google sign-in on the deployed app. No message has reached a real phone.
 
 ## Things I would say honestly in the interview
 

@@ -6,7 +6,7 @@ A campus blood-donor network: an awareness website, a donor registry with an eli
 and an emergency-request system for coordinators. Installable as a PWA. Built for the SSN Youth Red
 Cross Monthly Theme-Based Challenge, December 2026.
 
-**Status: Phase 3 built** (awareness home page, practice demo at `/demo`, live app at `/app` and `/admin` with a Worker API and D1 database). Real Google sign-in is untested and push notifications (Phase 4) are not built yet. Plan: [docs/PLAN.md](docs/PLAN.md).
+**Status: Phase 5 built** (awareness home page, live app at `/app` and `/admin`, practice demo at `/demo` reached from inside the app, Web Push, installable PWA, privacy page). Real Google sign-in and push on a real phone are still untested. Plan: [docs/PLAN.md](docs/PLAN.md).
 
 This is a student prototype. It gives general guidance only. The blood bank's doctor decides who
 can donate. The public demo will use fictional data.

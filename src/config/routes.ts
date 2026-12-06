@@ -1,8 +1,9 @@
 /**
- * Where the main calls to action go. `register` is the live student app (/app), `demo` the practice demo.
+ * Where the calls to action go. The home page leads into the app (/app); the practice demo is reached from inside the app.
  */
 export const routes = {
-  register: '/app',
+  app: '/app',
   check: '#check',
   demo: '/demo',
+  privacy: '/privacy',
 } as const;

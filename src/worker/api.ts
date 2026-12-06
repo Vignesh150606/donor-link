@@ -88,8 +88,8 @@ async function signIn(req: Request, env: Env, deps: Deps, now: Date): Promise<Re
   try {
     id = await verifyGoogleIdToken(credential, { clientId: env.GOOGLE_CLIENT_ID, domains: list(env.ALLOWED_EMAIL_DOMAINS), nonce, now, jwks: deps.jwks });
   } catch (e) {
-    const wrongAccount = e instanceof AuthError && (e.message === 'Email domain not allowed' || e.message === 'Not a college account');
-    const msg = wrongAccount ? 'Use your college Google account to sign in.' : 'Sign-in failed. Try again.';
+    const wrongAccount = e instanceof AuthError && (e.message === 'Email domain not allowed' || e.message === 'Account domain not allowed');
+    const msg = wrongAccount ? 'This Google account is not allowed to sign in. Use a different account.' : 'Sign-in failed. Try again.';
     return json({ error: 'auth_failed', message: msg }, 401, [clear]);
   }
   const db = env.DB;

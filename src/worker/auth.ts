@@ -59,7 +59,7 @@ export async function verifyGoogleIdToken(
   // "*" means any Google account with a verified email (checked above). Otherwise only the listed domains.
   if (!allowed.includes('*')) {
     if (!email || !allowed.includes(domain)) throw new AuthError('Email domain not allowed');
-    if (typeof payload.hd !== 'string' || !allowed.includes(payload.hd.toLowerCase())) throw new AuthError('Not a college account');
+    if (typeof payload.hd !== 'string' || !allowed.includes(payload.hd.toLowerCase())) throw new AuthError('Account domain not allowed');
   } else if (!email) throw new AuthError('Email domain not allowed');
   if (typeof payload.sub !== 'string') throw new AuthError('Malformed token');
   return { sub: payload.sub, email, name: typeof payload.name === 'string' && payload.name ? payload.name : email.split('@')[0]! };

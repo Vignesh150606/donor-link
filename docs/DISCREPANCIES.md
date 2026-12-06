@@ -211,7 +211,7 @@ PLAN promised one `DataAdapter` with two implementations. The demo UI is built o
 
 ### D-28. Google sign-in is untested end to end (High)
 
-The server-side token check is tested with a locally signed token and fake keys. Nothing has been tried with a real Google client ID, the Google button, or a real college account. Needs your OAuth client ID.
+The server-side token check is tested with a locally signed token and fake keys. Nothing has been tried with a real Google client ID, the Google button, or a real account. (Client ID now exists; see D-42.)
 
 ### D-29. No push yet; inbox only (Medium; push added in Phase 4, see D-36 to D-40)
 
@@ -221,9 +221,9 @@ Sends create inbox rows (`channel = inbox`). "Thank you" rows could be duplicate
 
 The brief asked for about 40 in the demo; Phase 2 shipped 24.
 
-### D-31. A college account can claim an imported record if it knows the phone number (Medium)
+### D-31. A signed-in account can claim an imported record if it knows the phone number (Medium)
 
-An imported donor is "awaiting confirmation". When someone signs in and registers with the same phone number, the server links the record to them. Anyone with a college account who knows an imported person's phone number could claim that record. Mitigation today: the claimant still has to tick every declaration and consent, the claim is written to Activity as `import_confirmed` (tested), and a coordinator can block the donor. A stronger fix (a one-time code, or a coordinator confirming the claim) needs SMS or email, which are out of scope. Decision for the owner: QUESTIONS Q6 (default: accept for the campus prototype).
+An imported donor is "awaiting confirmation". When someone signs in and registers with the same phone number, the server links the record to them. Anyone who can sign in and knows an imported person's phone number could claim that record. Mitigation today: the claimant still has to tick every declaration and consent, the claim is written to Activity as `import_confirmed` (tested), and a coordinator can block the donor. A stronger fix (a one-time code, or a coordinator confirming the claim) needs SMS or email, which are out of scope. Decision for the owner: QUESTIONS Q6 (default: accept for the campus prototype).
 
 ### D-32. Live screens that the API supports but the UI does not have (Medium)
 
@@ -239,7 +239,7 @@ Not built in Phase 3: a donor "edit my details" screen (the API `POST /api/donor
 
 ### D-35. Palette changed after Phase 3 (Low)
 
-Crimson-led palette replaced by ink blue and marigold to look different from the owner's "Get it" project (DESIGN.md, "Phase 4 palette change"). Earlier screenshots in `docs/screenshots` show the old colours until they are retaken in Phase 5. I have not seen "Get it", so the similarity is the owner's word.
+Crimson-led palette replaced by ink blue and marigold to look different from the owner's "Get it" project (DESIGN.md, "Phase 4 palette change"). Screenshots were retaken in Phase 5 (home, demo); live-* shots are from Phase 4. I have not seen "Get it", so the similarity is the owner's word.
 
 ## Added in Phase 4
 
@@ -263,7 +263,22 @@ D-09 stays open. iOS delivers web push only to an installed Home Screen app, on 
 
 Owner's request (2026-12-06): not only the college domain. With `*`, any Google account with a verified email can sign in and register, so fake or non-student sign-ups are possible, and D-31 (claiming an imported record by knowing its phone number) now applies to anyone with a Google account. Coordinators stay limited to `ADMIN_EMAILS`. Phone numbers are not verified (no SMS). Mitigations: coordinators see everyone and can block; imported records need the claimant to match the phone. To go back to college-only, set the secret to the college domain; no code change.
 
-### D-42. Google app is in Testing mode, capped at 100 listed users (High)
+### D-42. Google app was in Testing mode; now published, sign-in still untested (Medium)
 
-Sign-in works only for accounts added as test users in the Google Cloud console. Publishing needs a privacy policy URL (Phase 5 builds the page). Even published, an unverified app is capped at 100 users. Sign-in itself is still untested end to end: the button renders on the deployed page, but no account has completed sign-in yet (D-28 stays open until the owner does it once).
+Until 2026-12-06 the Google app was in Testing mode with no test users, so nobody could sign in. After the Phase 5 deploy it was set to "In production" with the live homepage and `/privacy` as its Branding links (External, unverified, no logo, only basic sign-in scopes). The console still shows a 100-user lifetime cap for unverified apps; Google describes that cap for sensitive or restricted scopes, and sign-in uses neither, but I have not tested what happens at the 101st user. The Google sign-in button renders on the deployed `/app`, but no one has completed a sign-in end to end: the owner must do it once at `/app` and `/admin` (LAUNCH_CHECKLIST.md). Adding a logo or sensitive scopes would trigger verification.
 
+### D-43. Home page no longer links to the demo (Low)
+
+Owner's request (2026-12-06): the home page leads into the app, and the demo is reached from inside the app. A judge who only opens the home page will not see the demo unless they open the app first. The sign-in page has a clear "Try the practice demo" link, and `/demo` still works as a direct address. If the demo is the safe fallback, say its address in the submission.
+
+### D-44. Manual accessibility testing not done (Medium)
+
+axe and Lighthouse pass (docs/ACCESSIBILITY.md), but no screen reader, keyboard-only or zoom walk-through was done. Do not claim "accessible" until it is.
+
+### D-45. Early commits contain the workers.dev subdomain (Low)
+
+Two early commits (before the "no real domain in docs" fix) include the Worker's public address. It is a public URL, not a secret, but it identifies the account name. Git history was not rewritten. The git author email is also public once pushed.
+
+### D-46. Lighthouse was run on a local preview, not the deployed site (Low)
+
+Scores in ACCESSIBILITY.md are from `vite preview` with mobile emulation. Real network and Cloudflare caching will differ.

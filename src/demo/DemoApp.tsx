@@ -30,7 +30,7 @@ export function DemoApp() {
           <a href="/" className="flex min-h-11 items-center gap-2 no-underline">
             <Mark size={30} /><span className="font-display text-xl">{brand.name} demo</span>
           </a>
-          <a href="/" className="btn btn-quiet">Back to the site</a>
+          <a href="/app" className="btn btn-quiet">Back to the app</a>
         </div>
       </header>
       <main id="demo-main" className="mx-auto max-w-6xl px-4 pb-24 pt-6 sm:px-5">

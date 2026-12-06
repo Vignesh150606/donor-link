@@ -136,9 +136,9 @@ pnpm dlx wrangler@4.171.0 secret put ALLOWED_EMAIL_DOMAINS
 pnpm dlx wrangler@4.171.0 secret put ADMIN_EMAILS
 ```
 
-   `ALLOWED_EMAIL_DOMAINS` is the college domain (comma-separated for several), or `*` to allow any Google account (see DISCREPANCIES D-41). `ADMIN_EMAILS` is the coordinator's college email; it gets the Coordinator page, and anyone else on the list too. Removing an email removes access on the next click.
+   `ALLOWED_EMAIL_DOMAINS` is `*` to allow any Google account (the live setting, see DISCREPANCIES D-41), or a comma-separated list of email domains to restrict sign-in. `ADMIN_EMAILS` is the coordinator's Google account email; it gets the Coordinator page, and anyone else on the list too. Removing an email removes access on the next click.
 3. **Switch on:** in `wrangler.jsonc` change `LIVE_MODE` to `"on"`, and in `src/config/routes.ts` change `register` from `'#how'` to `'/app'` (A-29), then `pnpm build` and `pnpm dlx wrangler@4.171.0 deploy`.
-4. **Check:** open `/app` on a laptop and a phone, sign in with a college account, register with a fictional number. Open `/admin` as the coordinator and look at the donor list. Then follow `docs/DEVICE_TEST.md`.
+4. **Check:** open `/app` on a laptop and a phone, sign in with a Google account, register with a fictional number. Open `/admin` as the coordinator and look at the donor list. Then follow `docs/DEVICE_TEST.md`.
 
 There are no users until students register: the coordinator page will show zero donors, and "New request" will say nobody can be asked. That is correct. Use the demo (`/demo`) to show a full story with fictional people.
 
@@ -146,5 +146,5 @@ There are no users until students register: the coordinator page will show zero 
 
 Done: a separate Google Cloud project "DonorLink" with an External consent screen and a Web client (origins: the deployed address and `http://localhost:8787`); Worker secrets `GOOGLE_CLIENT_ID`, `ALLOWED_EMAIL_DOMAINS` (`*`, any Google account) and `ADMIN_EMAILS` (the owner's account) are set; `LIVE_MODE` is on and the Register buttons point at `/app`.
 
-**Not done: the Google app is in "Testing" mode.** Only accounts listed as test users (up to 100) can sign in; the owner's account is listed. To let anyone sign in, the app must be published ("Audience", then "Publish app"), and Google requires a homepage URL and a **privacy policy URL** on the consent screen's Branding page first. A privacy page does not exist yet (Phase 5). Until then, add each student as a test user in the Google Cloud console (Audience, Add users). Before the "unverified app" cap of 100 users is a problem, verification would be needed; unverified production apps are capped at 100 users (read on the console's Audience page, 2026-12-06).
+**Google app status (2026-12-06): published ("In production").** The Branding page has the live homepage and its `/privacy` page, the app is External and unverified, and it uses only basic sign-in scopes (no logo, so no verification is forced). Any Google account can try to sign in. Nobody has completed a sign-in end to end yet. The console still shows a 100-user lifetime cap for unverified apps; Google describes it for sensitive or restricted scopes, which this app does not request, but the 101st user has not been tested (DISCREPANCIES D-42). To go back to a closed list, use "Back to testing" on the Audience page and add test users.
 

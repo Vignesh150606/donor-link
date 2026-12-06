@@ -240,8 +240,8 @@ export function How() {
         <h3 className="h3">Our privacy promise</h3>
         <p className="mt-2">Only coordinators see your details. We never contact you during your waiting period. You can delete everything, any time.</p>
         <p className="mt-4 font-semibold">Registration is open.</p>
-        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. Register with your Google account, or try the practice demo first: every person in it is fictional.</p>
-        <p className="mt-4 flex flex-wrap gap-3"><a className="btn btn-primary" href={routes.register}>Register as a donor</a><a className="btn btn-quiet" href={routes.demo}>Try the demo</a></p>
+        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. Sign in with your Google account to register. Inside the app there is also a practice demo where every person is fictional.</p>
+        <p className="mt-4"><a className="btn btn-primary" href={routes.app}>Open the app</a></p>
       </div>
     </Section>
   );
@@ -281,9 +281,9 @@ export function Footer() {
         </div>
         <p className="mt-2 text-xl">{brand.tagline}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <a className="btn btn-primary !bg-paper !text-charcoal" href={routes.register}>Register</a>
+          <a className="btn btn-primary !bg-paper !text-charcoal" href={routes.app}>Open the app</a>
           <a className="btn btn-quiet" href={routes.check}>Can I donate?</a>
-          <a className="btn btn-quiet" href={routes.demo}>Try the demo</a>
+          <a className="btn btn-quiet" href={routes.privacy}>Privacy</a>
         </div>
 
         <h2 className="mt-14 font-display text-2xl">Sources</h2>

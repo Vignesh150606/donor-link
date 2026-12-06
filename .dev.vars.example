@@ -1,6 +1,7 @@
 # Copy to .dev.vars (git-ignored) for `wrangler dev`. Use your own values. Never commit .dev.vars.
 GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
-ALLOWED_EMAIL_DOMAINS=college.example
+# * = any Google account, or a comma-separated list of email domains
+ALLOWED_EMAIL_DOMAINS=*
 ADMIN_EMAILS=admin@college.example
 # Web Push keys. Make them with: pnpm vapid (do not commit real ones)
 VAPID_PUBLIC_KEY=

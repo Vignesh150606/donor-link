@@ -10,7 +10,6 @@ const NAV = [
   { href: '#check', label: 'Can I donate?' },
   { href: '#myths', label: 'Myths' },
   { href: '#faq', label: 'FAQ' },
-  { href: routes.demo, label: 'Demo' },
 ];
 
 function Header() {
@@ -35,7 +34,7 @@ function Header() {
               ))}
             </nav>
           </details>
-          <a href={routes.register} className="btn btn-primary !px-4">Register</a>
+          <a href={routes.app} className="btn btn-primary !px-4">Open the app</a>
         </div>
       </div>
     </header>

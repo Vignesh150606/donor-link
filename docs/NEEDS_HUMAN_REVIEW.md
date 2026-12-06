@@ -42,3 +42,10 @@ Also shown as `primary` but from the Indian Red Cross, WHO or foreign blood serv
 ## Translation
 
 13. Tamil strings (should-have), each reviewed by a native speaker. Logged here when produced.
+
+## Added in Phase 5
+
+14. Privacy page (`/privacy`): name a real privacy contact (it says "ask a coordinator" today), and
+    decide who the data fiduciary is (college, YRC unit or student team). Not legal advice.
+15. Any Google account may sign in (D-41). A coordinator or the college should confirm that is acceptable
+    for a donor list, and who checks that a registrant is a real person.
