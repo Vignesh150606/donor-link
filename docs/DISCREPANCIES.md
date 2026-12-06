@@ -279,6 +279,10 @@ axe and Lighthouse pass (docs/ACCESSIBILITY.md), but no screen reader, keyboard-
 
 Two early commits (before the "no real domain in docs" fix) include the Worker's public address. It is a public URL, not a secret, but it identifies the account name. Git history was not rewritten. The git author email is also public once pushed.
 
-### D-46. Lighthouse was run on a local preview, not the deployed site (Low)
+### D-46. Lighthouse local numbers differ from the deployed site (Low)
 
-Scores in ACCESSIBILITY.md are from `vite preview` with mobile emulation. Real network and Cloudflare caching will differ.
+ACCESSIBILITY.md lists both: local preview (98 to 100 performance) and the deployed site (96 to 99). Quote the deployed figures.
+
+### D-47. Google sign-in popup shows the workers.dev address, not the app name (Low)
+
+The popup says "continue to <account-subdomain>.workers.dev" because the app is unverified and the Worker has no custom domain. The OAuth client is DonorLink's own. Renaming the account subdomain would break the owner's other project, so it was left. A custom domain would fix it.

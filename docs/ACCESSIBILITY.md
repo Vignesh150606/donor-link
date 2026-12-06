@@ -24,7 +24,18 @@ Automated rules find roughly a third of real problems. They do not replace the m
 | Privacy | 98 | 100 | 100 | 100 |
 | App | 98 | 100 | 100 | 100 |
 
-Scores vary by machine and run. Re-run on the deployed address before quoting them.
+Scores vary by machine and run.
+
+Same four pages on the **deployed site** (2026-12-06, Lighthouse 12, default mobile settings), performance / accessibility / best practices / SEO:
+
+| Page | Result |
+|---|---|
+| Home | 96 / 100 / 100 / 100 |
+| Privacy | 99 / 100 / 100 / 100 |
+| Demo | 96 / 100 / 100 / 100 |
+| App (signed out) | 97 / 100 / 96 / 100 |
+
+The 96 for best practices on the app page is most likely the expected 401 from `/api/me` when signed out, logged as a console error (not confirmed in the report).
 
 ## Built in
 
