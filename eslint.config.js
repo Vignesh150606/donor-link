@@ -11,6 +11,10 @@ export default tseslint.config(
     languageOptions: { globals: { ...globals.browser } },
   },
   {
+    files: ['public/sw.js', 'scripts/**/*.mjs'],
+    languageOptions: { globals: { ...globals.serviceworker, ...globals.node } },
+  },
+  {
     // src/domain must stay pure: no I/O, no ambient clock.
     files: ['src/domain/**/*.ts'],
     rules: {

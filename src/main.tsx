@@ -11,6 +11,11 @@ const isDemo = path === routes.demo;
 const DonorApp = lazy(() => import('./live/DonorApp').then((m) => ({ default: m.DonorApp })));
 const AdminApp = lazy(() => import('./live/AdminApp').then((m) => ({ default: m.AdminApp })));
 
+// Offline page, static-file cache and push alerts. Built app only, so dev never serves a stale file.
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  addEventListener('load', () => { navigator.serviceWorker.register('/sw.js').catch(() => {}); });
+}
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing #root');
 createRoot(root).render(

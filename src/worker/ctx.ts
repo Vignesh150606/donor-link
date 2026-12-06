@@ -2,12 +2,15 @@ import type { Db } from './db';
 import type { Env } from './env';
 import type { Settings } from './settings';
 import type { SessionUser, JwksSource } from './auth';
+import type { NotificationSender } from './push';
 
 export interface Deps {
   now: () => Date;
   jwks: JwksSource;
   /** One structured line per request (route, status, time; never bodies or identity). Defaults to console.log. */
   log?: (line: string) => void;
+  /** Tests plug in a recorder. Production builds a Web Push sender from the VAPID keys. */
+  sender?: NotificationSender | null;
 }
 
 export interface Ctx {
@@ -22,6 +25,8 @@ export interface Ctx {
   body: Record<string, unknown>;
   params: string[];
   url: URL;
+  /** Null when push is not set up. Then everything still goes to the inbox. */
+  sender: NotificationSender | null;
 }
 
 export async function audit(

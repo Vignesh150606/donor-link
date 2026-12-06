@@ -116,6 +116,18 @@ allowed to be asked, and tracks the answers.
 - **Switch-off.** A coordinator can turn the live app off in Settings. Everyone then sees the busy page with a link to the demo; the awareness site and demo are unaffected.
 - **Honest limits.** Google sign-in has not been tried with a real client ID. There is no push yet, only the inbox.
 
+## Phase 4: alerts, install and offline
+
+- **What a push is.** A donor's browser gives us a push address (a long URL on Google's, Mozilla's, Apple's or Microsoft's push service) and two keys. When a coordinator sends a request, our Worker encrypts a tiny message with those keys and posts it to that address. The phone's service worker decrypts it and shows a notification.
+- **What is inside the message.** Only a kind word: `request`, `closed`, `thanks` or `eligible`. The words on screen ("Blood request: tap to view") are written in `public/sw.js`, not sent. So a push never carries a blood group, place, name or number, and a stolen push address tells nobody anything.
+- **The inbox is the record.** Every request is written to the inbox first. The push is best effort. If it fails, the donor still sees the request when they open the app, and the coordinator's list shows `push_result = failed`.
+- **Who gets pushed.** Only donors the server already allowed to be asked, who ticked "Send me notifications", have not muted them, and have a phone registered. Unticking notifications deletes every registered phone at once. A dead address (the push service says 404 or 410) is deleted.
+- **Safety on addresses.** The server only stores and calls addresses on the four known push services over https. Otherwise a signed-in user could make our Worker call any website.
+- **Quiet hours.** A request follows the existing quiet-hours rule. "Request closed" and "Thank you" pushes are skipped 22:00 to 07:00 IST (the inbox still gets them).
+- **Limits.** At most 25 phones are pushed per coordinator action (Cloudflare's free plan allows 50 outgoing calls per request). Anyone beyond that still has the inbox.
+- **Install and offline.** The app has a manifest (name, colours, icons) so it can be installed. The service worker saves static files (scripts, styles, fonts, icons) and nothing else. It never touches `/api/*`, which a test checks by looking inside the cache. If the network is down, a plain "You are offline" page shows.
+- **Honest limits.** Nothing has been received on a real phone yet (DEVICE_TEST.md). iPhone alerts need iOS 16.4 or later and the app added to the Home Screen; that is unverified. The "you can donate again" push (`eligible`) and the daily reminder job are not built.
+
 ## Things I would say honestly in the interview
 
 - The medical numbers come from a secondary summary of the NBTC guideline because the NBTC site

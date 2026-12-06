@@ -102,3 +102,24 @@ pnpm dlx wrangler@4.171.0 deploy
 ```
 
 Each `secret put` asks you to type the value. Never commit them.
+
+## Web Push (Phase 4)
+
+Push needs one key pair (VAPID). The public half is shown to the browser; the private half signs each push and never leaves Cloudflare.
+
+Local (writes `.dev.vars`, which git ignores):
+
+```powershell
+pnpm vapid
+```
+
+Production: make a separate pair and store both as secrets. The pair made for the first deploy on 2026-12-06 was generated in memory and sent straight to Cloudflare; it was never written to a file. To replace it, generate a new pair, put both values with `secret put`, and note that every phone must turn alerts on again (the old subscriptions were made for the old public key).
+
+```powershell
+pnpm dlx wrangler@4.171.0 secret put VAPID_PUBLIC_KEY
+pnpm dlx wrangler@4.171.0 secret put VAPID_PRIVATE_KEY
+```
+
+Without both secrets nothing breaks: the page says alerts are not set up and requests go to the inbox only.
+Then follow `docs/DEVICE_TEST.md` on a real Android phone and iPhone before claiming anything about push.
+

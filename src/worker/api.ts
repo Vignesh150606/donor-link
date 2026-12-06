@@ -8,6 +8,7 @@ import { audit, type Ctx, type Deps } from './ctx';
 import { donorByUser, eraseDonor, safeStatus, type DonorRow } from './donors';
 import { list, type Env } from './env';
 import { csrfOk, fail, json, readJson } from './http';
+import { isAllowedEndpoint, validKeys, webPushSender } from './push';
 import { loadSettings } from './settings';
 
 type Handler = (c: Ctx) => Promise<Response>;
@@ -70,7 +71,8 @@ async function dispatch(req: Request, url: URL, env: Env, deps: Deps, now: Date)
     if (r.admin && !admin) return fail(403, 'not_admin', 'Only coordinators can do this.');
     const body = req.method === 'GET' || req.method === 'DELETE' ? {} : await readJson(req);
     if (body === null) return fail(400, 'bad_body', 'The request could not be read.');
-    return r.run({ req, env, db: env.DB, now, today: istDate(now), settings, user, body, params: m.slice(1), url });
+    const sender = deps.sender !== undefined ? deps.sender : webPushSender(env, url.origin, now);
+    return r.run({ req, env, db: env.DB, now, today: istDate(now), settings, user, body, params: m.slice(1), url, sender });
   }
   return fail(404, 'not_found', 'Not found.');
 }
@@ -124,7 +126,7 @@ route('GET', '/api/me', false, async (c) => {
   return json({
     user: { name: c.user.name, email: c.user.email }, isAdmin: isAdminEmail(c.env, c.user.email),
     donor: d ? donorView(d, c) : null,
-    config: { areas: c.settings.areas, minWeightKg: c.settings.minWeightKg, adminContact: c.settings.adminContact },
+    config: { areas: c.settings.areas, minWeightKg: c.settings.minWeightKg, adminContact: c.settings.adminContact, vapidPublicKey: c.env.VAPID_PRIVATE_KEY ? c.env.VAPID_PUBLIC_KEY ?? null : null },
   });
 });
 
@@ -173,6 +175,7 @@ route('POST', '/api/donor', false, async (c) => {
       `UPDATE donors SET name=?, phone=?, blood_group=?, sex=?, area=?, department=?, year=?, last_donation_on=?,
        consent_contact_at=?, consent_notify_at=?, updated_at=? WHERE id=?`,
     ).bind(name, phone, group, sex, area, department, year, lastOn, stamp(consents.contact, mine.consent_contact_at), stamp(consents.notify, mine.consent_notify_at), at, mine.id).run();
+    if (!consents.notify) await c.db.prepare('DELETE FROM push_subscriptions WHERE donor_id = ?').bind(mine.id).run();
     return json({ ok: true });
   }
 
@@ -224,7 +227,38 @@ route('POST', '/api/donor/consents', false, async (c) => {
   const contact = typeof c.body.contact === 'boolean' ? (c.body.contact ? d.consent_contact_at ?? at : null) : d.consent_contact_at;
   const notify = typeof c.body.notify === 'boolean' ? (c.body.notify ? d.consent_notify_at ?? at : null) : d.consent_notify_at;
   await c.db.prepare('UPDATE donors SET consent_contact_at=?, consent_notify_at=?, updated_at=? WHERE id=?').bind(contact, notify, at, d.id).run();
+  // Withdrawing notification consent also forgets every phone this donor registered.
+  if (notify === null) await c.db.prepare('DELETE FROM push_subscriptions WHERE donor_id = ?').bind(d.id).run();
   await audit(c.db, c.now, c.user.id, 'consent_changed', 'donor', d.id, `contact=${contact !== null} notify=${notify !== null}`);
+  return json({ ok: true });
+});
+
+const MAX_PHONES = 5;
+
+/** A donor's browser hands us a push address and two keys. Stored only if they agreed to notifications. */
+route('POST', '/api/push/subscribe', false, async (c) => {
+  const d = await donorByUser(c.db, c.user.id);
+  if (!d) return fail(404, 'no_donor', 'Register first.');
+  if (d.consent_notify_at === null) return fail(409, 'consent_needed', 'Turn on notifications in your consents first.');
+  const keys = (c.body.keys ?? {}) as Record<string, unknown>;
+  if (!isAllowedEndpoint(c.body.endpoint) || !validKeys(keys.p256dh, keys.auth)) return fail(400, 'invalid', 'This browser sent a notification address we cannot use.');
+  await c.db.batch([
+    c.db.prepare(
+      `INSERT INTO push_subscriptions (donor_id, endpoint, p256dh, auth) VALUES (?,?,?,?)
+       ON CONFLICT(endpoint) DO UPDATE SET donor_id = excluded.donor_id, p256dh = excluded.p256dh, auth = excluded.auth`,
+    ).bind(d.id, c.body.endpoint, keys.p256dh as string, keys.auth as string),
+    c.db.prepare(
+      `DELETE FROM push_subscriptions WHERE donor_id = ? AND id NOT IN (SELECT id FROM push_subscriptions WHERE donor_id = ? ORDER BY id DESC LIMIT ${MAX_PHONES})`,
+    ).bind(d.id, d.id),
+  ]);
+  return json({ ok: true }, 201);
+});
+
+route('POST', '/api/push/unsubscribe', false, async (c) => {
+  const d = await donorByUser(c.db, c.user.id);
+  if (!d) return fail(404, 'no_donor', 'Register first.');
+  if (typeof c.body.endpoint !== 'string') return fail(400, 'invalid', 'Missing address.');
+  await c.db.prepare('DELETE FROM push_subscriptions WHERE donor_id = ? AND endpoint = ?').bind(d.id, c.body.endpoint).run();
   return json({ ok: true });
 });
 

@@ -2,3 +2,6 @@
 GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
 ALLOWED_EMAIL_DOMAINS=college.example
 ADMIN_EMAILS=admin@college.example
+# Web Push keys. Make them with: pnpm vapid (do not commit real ones)
+VAPID_PUBLIC_KEY=
+VAPID_PRIVATE_KEY=

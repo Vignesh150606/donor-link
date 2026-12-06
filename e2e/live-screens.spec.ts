@@ -46,6 +46,7 @@ test('donor: register, see a request, answer yes', async ({ page }) => {
   await page.getByRole('button', { name: 'Register' }).click();
   await expect(page.getByRole('heading', { name: 'Asha' })).toBeVisible();
   await expect(page.getByText('Blood request: tap to view')).toBeVisible();
+  await expect(page.getByText('Phone alerts are not set up yet')).toBeVisible();
   await page.getByRole('button', { name: 'Yes, I can come' }).click();
   await expect(page.getByRole('button', { name: 'Yes, I can come' })).toHaveAttribute('aria-pressed', 'true');
   expect(errors).toEqual([]);

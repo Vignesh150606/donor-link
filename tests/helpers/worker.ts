@@ -2,6 +2,7 @@
 import { handleApi } from '../../src/worker/api';
 import type { Jwk } from '../../src/worker/auth';
 import type { Env } from '../../src/worker/env';
+import type { NotificationSender } from '../../src/worker/push';
 import { MAX_QUERIES_PER_CALL, testDb, type QueryCounter } from './d1';
 
 const enc = new TextEncoder();
@@ -41,11 +42,11 @@ export interface Harness {
 // 13 Dec 2026, 11:30 IST: outside quiet hours.
 export const NOON = new Date(Date.UTC(2026, 11, 13, 6, 0, 0));
 
-export function harness(): Harness {
+export function harness(opts: { sender?: NotificationSender | null; env?: Partial<Env> } = {}): Harness {
   const counter: QueryCounter = { queries: 0 };
-  const env: Env = { DB: testDb(counter), GOOGLE_CLIENT_ID: CLIENT_ID, ALLOWED_EMAIL_DOMAINS: DOMAIN, ADMIN_EMAILS: ADMIN, LIVE_MODE: 'on' };
+  const env: Env = { DB: testDb(counter), GOOGLE_CLIENT_ID: CLIENT_ID, ALLOWED_EMAIL_DOMAINS: DOMAIN, ADMIN_EMAILS: ADMIN, LIVE_MODE: 'on', ...opts.env };
   const clock = { now: new Date(NOON) };
-  const deps = { now: () => clock.now, jwks, log: () => {} };
+  const deps = { now: () => clock.now, jwks, log: () => {}, ...(opts.sender !== undefined ? { sender: opts.sender } : {}) };
   let phone = 9000000000;
 
   const call: Harness['call'] = async (method, path, o = {}) => {

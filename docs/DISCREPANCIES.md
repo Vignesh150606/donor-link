@@ -213,7 +213,7 @@ PLAN promised one `DataAdapter` with two implementations. The demo UI is built o
 
 The server-side token check is tested with a locally signed token and fake keys. Nothing has been tried with a real Google client ID, the Google button, or a real college account. Needs your OAuth client ID.
 
-### D-29. No push yet; inbox only (Medium, Phase 4)
+### D-29. No push yet; inbox only (Medium; push added in Phase 4, see D-36 to D-40)
 
 Sends create inbox rows (`channel = inbox`). "Thank you" rows could be duplicated if two coordinators record the same donation at the very same instant; the donation itself is unique.
 
@@ -240,3 +240,25 @@ Not built in Phase 3: a donor "edit my details" screen (the API `POST /api/donor
 ### D-35. Palette changed after Phase 3 (Low)
 
 Crimson-led palette replaced by ink blue and marigold to look different from the owner's "Get it" project (DESIGN.md, "Phase 4 palette change"). Earlier screenshots in `docs/screenshots` show the old colours until they are retaken in Phase 5. I have not seen "Get it", so the similarity is the owner's word.
+
+## Added in Phase 4
+
+### D-36. Push CPU time on the free plan is unmeasured (Medium)
+
+The free plan allows about 10 ms of CPU per request. Each push does a key generation, a key agreement, three key derivations and an encryption (the signing token is cached per instance). I expect about a millisecond each, so a send of 10 should fit, but I have **not measured it**. Nothing here can be measured until real pushes run on the deployed Worker. If sends fail or are cut off, lower "donors per send" in Settings (the inbox still has every request). The failure shows as `push_result = failed`, never as a lost request.
+
+### D-37. "Closed" and "thank you" pushes go to people who may be cooling down (Low, decision A-30)
+
+The rule says cooling-down donors are never contacted. I read that as "never asked to donate". A thank-you goes to someone who has just donated, so they are always cooling down. These two messages ask for nothing and go only to donors who ticked notifications. If you read the rule more strictly, remove the `thanks` push in `admin.ts` (one line); the inbox row stays.
+
+### D-38. "You can donate again" push and the daily job are not built (Medium)
+
+PLAN listed an optional daily cron for `eligible` pushes. The server never stores the next-eligible date (A-25), so a job would have to recompute it for every donor each day. Cut to avoid over-engineering; the demo shows how it would look. The `eligible` kind exists in the service worker and the sender, so adding the job later changes one file.
+
+### D-39. iPhone push is unverified (High for the iPhone claim)
+
+D-09 stays open. iOS delivers web push only to an installed Home Screen app, on iOS 16.4 or later. The app tells iPhone users this. Run DEVICE_TEST.md before saying anything about iPhones in the submission.
+
+### D-40. Push pushes only the first 25 phones per action (Low)
+
+Closing a request or recording a camp of 80 donors pushes to at most 25 phones. The rest see it in the inbox. Fine for a campus; the scale path is a queue (SCALING in Phase 5).

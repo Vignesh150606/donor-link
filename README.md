@@ -24,12 +24,14 @@ Open http://localhost:5173, and http://localhost:5173/demo for the practice demo
 
 ```powershell
 pnpm test        # unit tests: dates, eligibility, compatibility, ranking, content sources, demo
-pnpm test:e2e    # browser story on /demo (needs Google Chrome installed; see playwright.config.ts)
+pnpm test:e2e    # browser tests: demo story, live screens (mocked API), PWA (needs Google Chrome; see playwright.config.ts)
                  # to test the built files: pnpm build, then $env:PW_PREVIEW = '1' before pnpm test:e2e
 pnpm lint
 pnpm typecheck
 pnpm build       # type-check then production build into dist/
 pnpm preview     # serve dist/ at http://localhost:4173
+pnpm vapid       # make Web Push keys into .dev.vars (see docs/DEPLOY.md)
+pnpm icons       # redraw the app icons from src/config/brand.ts (needs Google Chrome)
 ```
 
 ## Where things are

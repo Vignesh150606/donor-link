@@ -4,6 +4,7 @@ import { StatusChip } from '../demo/parts';
 import { GroupChip, formatDate } from '../web/ui';
 import { ApiError, api } from './api';
 import { Busy, Field, Shell, panel, useApi } from './Shell';
+import { Phone } from './Phone';
 import { SignIn } from './SignIn';
 
 interface Me {
@@ -14,7 +15,7 @@ interface Me {
     lastDonationOn: string | null; verifiedLastOn: string | null; status: DonorStatus; state: string;
     consents: { contact: boolean; notify: boolean }; unavailableUntil: string | null;
   };
-  config: { areas: string[]; minWeightKg: number; adminContact: string };
+  config: { areas: string[]; minWeightKg: number; adminContact: string; vapidPublicKey: string | null };
 }
 
 interface InboxItem {
@@ -23,9 +24,9 @@ interface InboxItem {
   note: string | null; request_status: string | null; response: 'yes' | 'no' | 'later' | null; donated_at: string | null;
 }
 
-// What a lock screen would say. Real pushes arrive in a later phase; the inbox below is the source of truth.
+// The same wording as the lock screen (see public/sw.js). The inbox below is the source of truth if a push is missed.
 const HEADLINE: Record<InboxItem['kind'], string> = {
-  request: 'Blood request: tap to view', closed: 'A request has been closed', thanks: 'Thank you for donating', eligible: 'You can donate again',
+  request: 'Blood request: tap to view', closed: 'Request closed', thanks: 'Thank you for donating', eligible: 'You can donate again',
 };
 const ANSWER = { yes: 'Yes, I can come', later: 'Ask me later', no: 'Can’t this time' } as const;
 
@@ -143,6 +144,7 @@ function Dashboard({ me, refresh }: { me: Me; refresh: () => void }) {
           <label className="flex items-start gap-3"><input type="checkbox" checked={d.consents.contact} onChange={(e) => act(() => api('POST', '/api/donor/consents', { contact: e.target.checked }))} /><span>Coordinators may contact me for blood requests</span></label>
           <label className="flex items-start gap-3"><input type="checkbox" checked={d.consents.notify} onChange={(e) => act(() => api('POST', '/api/donor/consents', { notify: e.target.checked }))} /><span>Send me notifications</span></label>
         </div>
+        <Phone publicKey={me.config.vapidPublicKey} consent={d.consents.notify} />
         <div className="mt-4 flex flex-wrap gap-2">
           {away
             ? <button type="button" className="btn btn-quiet" onClick={() => act(() => api('POST', '/api/donor/unavailable', { days: null }))}>I’m available again</button>
