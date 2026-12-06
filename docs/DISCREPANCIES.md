@@ -119,7 +119,9 @@ render; `secondary` needs a `reviewNote` and a NEEDS_HUMAN_REVIEW entry (PLAN se
 ## D-14. Static-hosting details I could not confirm (Low)
 
 Minimum Wrangler version for `run_worker_first`, and precedence between SPA fallback and
-`run_worker_first` (affects what `/api/typo` returns). Tested first thing in Phase 2.
+`run_worker_first` (affects what `/api/typo` returns). **Phase 2 result:** the SPA fallback for `/demo`
+and unknown paths works under `wrangler dev` (verified), but with no Worker the precedence question
+cannot be tested. Moved to Phase 3, when `/api/*` exists.
 
 ## D-15. Prerendering is optional for WhatsApp previews (Low, simplification)
 
@@ -176,3 +178,22 @@ are the Indian Red Cross Society and Australian Red Cross Lifeblood, and the pag
 words "Red Cross" are absent from the built bundle (checked with grep). Docs may still use the full
 names. If you prefer the full names in citations (plain attribution, not an emblem), change the two
 `name` strings in `src/content/awareness.ts`.
+
+## Added in Phase 2
+
+### D-23. The demo's notifications are simulated (Medium, honesty)
+
+The "lock screen" in the donor view is a box drawn by the page. No push is sent, and nothing
+proves real phones behave that way. Real delivery, the iPhone case and the payload-less fallback
+are Phase 4 and stay UNVERIFIED until tested on devices. The demo says "Practice demo" at the top.
+
+### D-24. Demo "places" match only existing areas (Low)
+
+A request's place counts as "same area" only if it exactly matches a donor's area (case-insensitive).
+Free text like "City Hospital" simply gives no same-area boost. Fine for a demo; the live app should
+use a fixed list of areas.
+
+### D-25. The demo seed depends on the real date (Low)
+
+Seed dates are offsets from today, so the story reads the same every day. Unit tests fix the clock
+to 13 Dec 2026 instead of relying on the real date.

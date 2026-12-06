@@ -115,7 +115,7 @@ details > summary::-webkit-details-marker { display: none; }
 
 .sr-only-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-input[type="date"], select {
+input[type="date"], input[type="text"], input[type="number"], input:not([type]), select {
   min-height: 2.75rem; padding: 0.25rem 0.75rem; border-radius: 12px;
   border: 2px solid var(--color-charcoal); background: var(--color-paper); color: var(--color-charcoal);
   font: inherit; font-size: 1rem;

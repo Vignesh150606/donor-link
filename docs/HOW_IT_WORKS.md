@@ -75,6 +75,28 @@ allowed to be asked, and tracks the answers.
 - **Honest limits.** Waiting periods and the men/women interval are summaries, not the official
   text, and the Indian Red Cross page says 3 months for everyone. They are flagged for a doctor.
 
+## Phase 2: the practice demo (`/demo`)
+
+- **What it is.** The whole request story on fake people: 24 fictional donors, a coordinator view,
+  and a "phone" view for any donor. Nothing is stored or sent; reloading starts over.
+- **Same rules as the real app will use.** The demo calls `rankDonors` from `src/domain`. When the
+  coordinator presses Send, the server-side-style function `sendRequest` ranks again and drops
+  anyone who is not in the fresh list. So a cooling-down donor cannot be sent a request even if a
+  screen tried to select them.
+- **What the coordinator sees.** Best match first (exact group, same area, asked least recently,
+  longest since last donation), the reason for each position, and a separate greyed list of
+  donors in their waiting time. Donors who were asked within 72 hours are left out; a request marked
+  Critical and confirmed can ask them again, but never someone in their waiting time.
+- **What the donor sees.** First the lock-screen text, which depends only on a kind code
+  (`request`, `closed`, `thanks`, `eligible`), then the details inside the app, where they can answer
+  Yes, Maybe later or No.
+- **Mark donated** records today as a verified donation, so the donor immediately starts cooling
+  down, gets a thank-you, and drops out of the next ranking.
+- **Skip ahead** moves the demo clock so you can show the "you can donate again" notification.
+- **The test.** `pnpm test` covers the demo logic with exact expected lists (ranking order, who is
+  skipped, dates). `pnpm test:e2e` drives the whole story in a real browser.
+- **Honest limit.** The notifications are drawn by the page, not real pushes (DISCREPANCIES D-23).
+
 ## Things I would say honestly in the interview
 
 - The medical numbers come from a secondary summary of the NBTC guideline because the NBTC site

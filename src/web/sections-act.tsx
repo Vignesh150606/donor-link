@@ -240,7 +240,8 @@ export function How() {
         <h3 className="h3">Our privacy promise</h3>
         <p className="mt-2">Only coordinators see your details. We never contact you during your waiting period. You can delete everything, any time.</p>
         <p className="mt-4 font-semibold">Registration is not open yet.</p>
-        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. The live app and a practice demo are still being finished, so for now you can learn, check your date and share the myths and facts.</p>
+        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. The live app is still being finished. You can try the practice demo now: every person in it is fictional.</p>
+        <p className="mt-4"><a className="btn btn-primary" href={routes.demo}>Try the demo</a></p>
       </div>
     </Section>
   );
@@ -282,6 +283,7 @@ export function Footer() {
         <div className="mt-6 flex flex-wrap gap-3">
           <a className="btn btn-primary !bg-paper !text-charcoal" href={routes.register}>Register</a>
           <a className="btn btn-quiet" href={routes.check}>Can I donate?</a>
+          <a className="btn btn-quiet" href={routes.demo}>Try the demo</a>
         </div>
 
         <h2 className="mt-14 font-display text-2xl">Sources</h2>

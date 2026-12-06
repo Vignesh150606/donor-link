@@ -73,6 +73,7 @@ simple version. Do not over-engineer.
 pnpm install
 pnpm dev          # http://localhost:5173
 pnpm test         # vitest
+pnpm test:e2e     # playwright (installed Chrome)
 pnpm lint
 pnpm typecheck
 pnpm build        # tsc --noEmit, then vite build
@@ -85,6 +86,7 @@ script; judge success by the exit code and the tool output below it.
 
 | File | Purpose |
 |---|---|
+| `docs/DEPLOY.md` | Free Cloudflare deploy steps (not yet run) |
 | `docs/PLAN.md` | Architecture, data model, free-tier budget, scale path, phases |
 | `docs/RESEARCH.md` | Verified rules and limits, with sources and dates |
 | `docs/research/awareness-sources.md` | Every awareness claim, its source, and its status |

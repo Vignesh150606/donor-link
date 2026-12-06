@@ -10,6 +10,7 @@ const NAV = [
   { href: '#check', label: 'Can I donate?' },
   { href: '#myths', label: 'Myths' },
   { href: '#faq', label: 'FAQ' },
+  { href: routes.demo, label: 'Demo' },
 ];
 
 function Header() {
