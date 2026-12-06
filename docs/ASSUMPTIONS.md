@@ -17,3 +17,10 @@ Choices made without asking, so you can overrule them. Newest at the bottom. Pha
 | A-11 | English only until the buffer; all strings go through one dictionary from Phase 1 | Tamil is should-have; this makes it cheap | 0 |
 | A-12 | Default settings: interval men 3 months / women 4 months; min weight 45 kg; contact cap 1 per 72 h; quiet hours 22:00-07:00 IST; low-stock threshold 3 donors per group | From the brief; all editable in Settings | 0 |
 | A-13 | Public GitHub repo only if you say so; nothing is pushed by me | Outward-facing action | 0 |
+| A-14 | Facts from foreign blood services (UK, Australia) are `primary` for "this page says this", with a visible country note; Indian-specific numbers from summaries are `secondary` | The Indian official sites were unreachable | 1 |
+| A-15 | Brief myths with no readable source were dropped rather than written from memory (D-19) | "Never show an unsourced number" | 1 |
+| A-16 | UI strings are written in the components, not in one dictionary; awareness text is in `src/content/awareness.ts` | A full dictionary for ~100 strings was not worth the time before the demo; Tamil is should-have and can extract strings then | 1 |
+| A-17 | The need-clock in the hero is an estimate from WHO India's 14.6 million units a year | Derived figure, labelled as an estimate (QUESTIONS Q5 default) | 1 |
+| A-18 | The display font (Young Serif) is copied into `public/fonts` and preloaded with `font-display: block`; body font comes from `@fontsource` | Measured CLS 0.11 with swap, 0.001 with preload and block | 1 |
+| A-19 | No React Router yet; the home page is one page with anchors | Smallest thing that works; router arrives with `/demo` in Phase 2 | 1 |
+| A-20 | Unavailable-until and eligible-from dates are inclusive: the donor is available ON that date | One rule for every date in the engine | 1 |

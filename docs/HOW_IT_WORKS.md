@@ -51,6 +51,30 @@ allowed to be asked, and tracks the answers.
   Aligned to India's DPDP Act and 2025 Rules; the college or YRC must name the accountable owner
   before any real data is stored.
 
+## Phase 1: the awareness home page
+
+- **Every fact is data.** All text about blood lives in `src/content/awareness.ts`, each item with
+  its sources and the date we read them. The page renders the "Source:" lines from that data, so it
+  cannot show a fact without its source.
+- **The build checks it.** `tests/content.test.ts` fails if an item has no source, no date, a
+  status that is not allowed, a "derived" number with no formula, or a `secondary` item missing from
+  NEEDS_HUMAN_REVIEW.md. It also fails if a big stat number is not in the sourced text, and if
+  anyone writes "up to three lives".
+- **What the statuses mean.** `primary`: we read the official page. `derived`: arithmetic on a
+  primary number (the "one unit every two seconds", with the formula shown). `secondary`: only a
+  summary of the guideline; it shows "a doctor still needs to confirm". `own`: statements about how
+  DonorLink works.
+- **The calculator** uses the same `nextEligibleDate` function the live app will use. It never
+  stores or sends the date. Example: last donation 30 Nov 2026, man: 28 Feb 2027.
+- **The thread** is the line down the left. It fills as you scroll and a drop rides its end; with
+  "reduce motion" on, it is simply fully drawn.
+- **Ranking and compatibility** are written and tested now (`src/domain`): exact group first, then
+  compatible; then same area; then fewest recent contacts; then longest since last donation.
+  Cooling-down donors come back in a separate "not available" list and can never be picked, even for
+  a Critical request.
+- **Honest limits.** Waiting periods and the men/women interval are summaries, not the official
+  text, and the Indian Red Cross page says 3 months for everyone. They are flagged for a doctor.
+
 ## Things I would say honestly in the interview
 
 - The medical numbers come from a secondary summary of the NBTC guideline because the NBTC site

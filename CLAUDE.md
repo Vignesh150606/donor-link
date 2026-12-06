@@ -71,10 +71,15 @@ simple version. Do not over-engineer.
 
 ```powershell
 pnpm install
-pnpm dev
-pnpm test
-pnpm build
+pnpm dev          # http://localhost:5173
+pnpm test         # vitest
+pnpm lint
+pnpm typecheck
+pnpm build        # tsc --noEmit, then vite build
 ```
+
+Note: pnpm's PowerShell shim prints a harmless `NativeCommandError` banner on stderr for every
+script; judge success by the exit code and the tool output below it.
 
 ## Doc map
 

@@ -15,6 +15,16 @@ site says: "Medical wording to be reviewed by a doctor or blood bank officer bef
    (diabetes/BP, immunity, exercise afterwards).
 6. The ABO/Rh compatibility table (typed and tested in code, but it is medical content).
 
+### Site items that rest on a secondary summary (the content test checks this list)
+
+Each id is a `secondary` item in `src/content/awareness.ts`. The test fails if one is missing here.
+
+- `check.interval`, `faq.often`: men 3 months / women 4 months. The Indian Red Cross page says 3 months for everyone.
+- `wait.malaria`, `wait.dengue`, `wait.typhoid`, `wait.surgery`, `wait.transfusion`, `wait.vaccine`: waiting periods from the NBTC 2017 summary.
+- `wait.dental`, `wait.tattoo`, `wait.pregnancy`, `myth.tattoo`: WHO and the NBTC summary disagree.
+
+Also shown as `primary` but from the Indian Red Cross, WHO or foreign blood services (UK, Australia), so a doctor should confirm they match Indian practice: age 18 to 65, weight 45 kg (WHO says 50), haemoglobin about 12.5, donation time, aftercare, shelf life (35 days red cells, 7 days platelets, UK), blood pressure and medicines (Australian rules), sterile equipment.
+
 ## College / YRC
 
 7. **Who is the data fiduciary and published contact** under DPDP for any real donor data; who

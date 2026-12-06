@@ -160,6 +160,21 @@ word through the flow ("Send" then "Sent"). Errors say what happened and what to
 vagueness. Empty states say the next step. Privacy promise in one plain sentence. English first;
 every string in one dictionary for later Tamil review.
 
+## Phase 1 build review (screenshots in `docs/screenshots`)
+
+Fixed after looking at the build at 375, 768 and 1280 px:
+- Header overflowed by 2 px at 375 px: tightened padding.
+- Headline reflowed when the display font loaded (CLS 0.11): preload + `font-display: block`
+  (CLS now 0.001).
+- Stat counters could stop mid-count if animation frames were throttled: a timer now lands on the
+  sourced figure.
+
+Known and accepted for now: the hero illustration (two sleeves and a drop) is simple; the explorer
+leaves empty space on wide screens; no Tamil, dark mode, or share image yet.
+
+Lighthouse (mobile, throttled, local build, 2026-12-06): Performance 100, Accessibility 100, Best
+Practices 100, SEO 100; LCP 0.8 s, CLS 0.001, TBT 10 ms. Lab numbers on one machine.
+
 ## Self-review of this plan (what I changed)
 
 - First hero idea was a big stat with a gradient. That is the default; replaced with the sourced

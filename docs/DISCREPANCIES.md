@@ -131,3 +131,39 @@ tags already previews well. Prerender only if cheap (PLAN section 2).
 "Use the latest date of either" protects against over-reporting only. A donor who under-reports
 recency looks eligible. Mitigations: the declaration, the "unverified" badge, admin verification,
 and the doctor's final decision. Accepted risk, stated on the donor card.
+
+## Added in Phase 1
+
+### D-17. The Indian Red Cross page contradicts the sex-specific interval (High)
+
+**Evidence.** IRCS "Donate blood" page (read 2026-12-06): age 18 to 65, haemoglobin at least 12.5,
+weight at least 45 kg, "minimum time advised between two donations is 3 months", with no men/women
+split. The NBTC 2017 summary says 3 months (men) and 4 months (women).
+**Impact.** The women's interval is unconfirmed by any primary Indian page. The app keeps the
+longer wait (safer); `check.interval` and `faq.often` stay `secondary`.
+**Recommendation.** A doctor confirms (NEEDS_HUMAN_REVIEW). If the real rule is 3 months for all,
+the interval setting changes without code changes to the engine.
+
+### D-18. Process and aftercare facts come from UK and Australian blood services (Medium)
+
+India's NBTC and MoHFW sites were unreachable. Donation time (5 to 10 minutes), aftercare, sterile
+equipment, shelf life (35 days red cells, 7 days platelets) come from NHS Blood and Transplant and
+Australian Red Cross Lifeblood pages that were read. A doctor should confirm they match Indian practice.
+
+### D-19. Items dropped because no source could be read (Medium)
+
+Not on the site: "1 in 3 need blood", "most young Indians have never donated", "up to three lives",
+"blood cannot be made in a lab", vegetarians, diabetes, immunity, thalassaemia as a named example,
+"you can stop at any time", India-specific shelf life, 350/450 ml volumes. The brief asked for 12
+myths; 15 were written on sourceable topics, but five of the brief's topics are missing. Add them
+when a primary page is read.
+
+### D-20. No share image yet (Low)
+
+`index.html` points `og:image` at `/og.png`, which does not exist; WhatsApp needs an absolute URL on
+the final domain. Create the 1200x630 image and set the URL at deploy time (Phase 2).
+
+### D-21. Register button leads to an explanation, not a form (Low)
+
+There is no app until Phase 3, so "Register" scrolls to the section saying registration is not open
+yet. `src/config/routes.ts` is the single place to change it.

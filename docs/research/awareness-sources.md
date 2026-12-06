@@ -10,6 +10,25 @@ doctor's review) · `unverified` (no source read; **do not publish**) · `drop` 
 Hierarchy of sources to prefer: NBTC, MoHFW, NACO, CDSCO, WHO, Red Cross movement bodies, transfusion
 medicine departments.
 
+## Phase 1 resolution (2026-12-06)
+
+This file is the Phase 0 plan of what to check. **The source of truth is now
+`src/content/awareness.ts`**; the build fails if it breaks the rules above. What changed:
+
+- Read this session: WHO fact sheet and WHO "who can give blood", WHO India, Indian Red Cross
+  (donor criteria, blood services), NHS Blood and Transplant (types, components, what's in your
+  blood, day, after, cancer, sickle cell), Australian Red Cross Lifeblood (making a donation, on the
+  day, aftercare, myth-busting, platelets). NBTC, NACO, MoHFW, e-RaktKosh were unreachable; US Red
+  Cross returned 403.
+- Now `primary`: S1, S3 (`derived`), S6/S7/S8 data used as "rates", B1 to B4 components, B1 split,
+  shelf life (UK), donation time (5 to 10 minutes), age/weight/haemoglobin (IRCS), aftercare, all
+  myths except tattoo, voluntary unpaid, safe equipment.
+- Still `secondary` (and in NEEDS_HUMAN_REVIEW): men/women interval, waiting periods, tattoo wait.
+- Dropped for lack of a source: S4, S5, "up to three lives", lab-made blood, vegetarians, diabetes,
+  immunity, thalassaemia, "stop at any time". See DISCREPANCIES D-19.
+- Corrected: the donation takes "about 5 to 10 minutes" (NHSBT), not "8 to 10"; the whole visit
+  is about an hour (Lifeblood). Red cells keep 35 days, platelets 7 days (NHSBT, UK).
+
 ## A. Statistics (the "Why it matters" cards and the hero)
 
 | ID | Claim as it would appear | Status | Source / target | Notes |

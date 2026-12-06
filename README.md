@@ -6,9 +6,37 @@ A campus blood-donor network: an awareness website, a donor registry with an eli
 and an emergency-request system for coordinators. Installable as a PWA. Built for the SSN Youth Red
 Cross Monthly Theme-Based Challenge, December 2026.
 
-**Status: Phase 0 (planning). No application code yet.** Start with [docs/PLAN.md](docs/PLAN.md).
+**Status: Phase 1 done** (awareness home page, shared eligibility logic, tests). The demo (Phase 2),
+live app (Phase 3) and push notifications (Phase 4) are not built yet. Plan: [docs/PLAN.md](docs/PLAN.md).
 
 This is a student prototype. It gives general guidance only. The blood bank's doctor decides who
-can donate. The public demo uses fictional data.
+can donate. The public demo will use fictional data.
 
-Setup and run instructions are added in Phase 1.
+## Run it (Windows PowerShell)
+
+You need Node 20 or newer and pnpm.
+
+```powershell
+pnpm install
+pnpm dev
+```
+
+Open http://localhost:5173. Other commands:
+
+```powershell
+pnpm test        # unit tests: dates, eligibility, compatibility, ranking, content sources
+pnpm lint
+pnpm typecheck
+pnpm build       # type-check then production build into dist/
+pnpm preview     # serve dist/ at http://localhost:4173
+```
+
+## Where things are
+
+| Path | What |
+|---|---|
+| `src/domain` | Pure rules shared by the site, the demo and the server (no I/O) |
+| `src/content/awareness.ts` | Every fact on the site with its source (tested) |
+| `src/config/brand.ts` | Name, tagline, colours (the only place) |
+| `src/web` | The React page |
+| `docs` | Plan, research, design, assumptions, discrepancies, review list |

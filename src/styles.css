@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@import "@fontsource/atkinson-hyperlegible-next/latin-400.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-600.css";
+@import "@fontsource/atkinson-hyperlegible-next/latin-700.css";
+
+/* Display face (Young Serif, OFL), self-hosted and preloaded from index.html. `block` with a preload
+   avoids the headline reflowing when the font arrives (Lighthouse measured 0.11 CLS with `swap`). */
+@font-face {
+  font-family: "Young Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("/fonts/young-serif-latin-400.woff2") format("woff2");
+}
+
+/* Colour values come from src/config/brand.ts (injected as --dl-* variables by vite.config.ts). */
+@theme inline {
+  --color-paper: var(--dl-paper);
+  --color-paper-deep: var(--dl-paper-deep);
+  --color-charcoal: var(--dl-charcoal);
+  --color-charcoal-soft: var(--dl-charcoal-soft);
+  --color-crimson: var(--dl-crimson);
+  --color-crimson-deep: var(--dl-crimson-deep);
+  --color-crimson-light: var(--dl-crimson-light);
+  --color-plasma: var(--dl-plasma);
+  --color-plasma-soft: var(--dl-plasma-soft);
+  --color-saline: var(--dl-saline);
+  --color-eligible: var(--dl-eligible);
+  --color-eligible-bg: var(--dl-eligible-bg);
+  --color-cooling: var(--dl-cooling);
+  --color-cooling-bg: var(--dl-cooling-bg);
+  --color-unavailable: var(--dl-unavailable);
+  --color-unavailable-bg: var(--dl-unavailable-bg);
+  --font-display: "Young Serif", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.on-dark :focus-visible { outline-color: var(--color-paper); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 50;
+  background: var(--color-charcoal); color: var(--color-paper);
+  padding: 0.75rem 1rem; border-radius: 12px; font-weight: 600;
+}
+.skip-link:focus { top: 0.75rem; }
+
+a { color: inherit; }
+.prose-link { color: var(--color-crimson); text-decoration: underline; text-underline-offset: 3px; }
+.prose-link:hover { color: var(--color-crimson-deep); }
+
+/* Buttons: 44px minimum target. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  min-height: 2.75rem; padding: 0.5rem 1.25rem; border-radius: 12px;
+  font-weight: 600; text-decoration: none; cursor: pointer; border: 2px solid transparent;
+  font-size: 1rem; line-height: 1.25; text-align: center;
+}
+.btn-primary { background: var(--color-crimson); color: #fff; }
+.btn-primary:hover { background: var(--color-crimson-deep); }
+.btn-quiet { border-color: var(--color-charcoal); color: var(--color-charcoal); background: transparent; }
+.btn-quiet:hover { background: var(--color-paper-deep); }
+.on-dark .btn-quiet { border-color: var(--color-paper); color: var(--color-paper); }
+.on-dark .btn-quiet:hover { background: rgba(248, 244, 238, 0.12); }
+
+/* The thread: the one memorable motion. Progress (--p, 0 to 1) is set from scroll in Thread.tsx. */
+.thread-track { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--color-charcoal) 16%, transparent); }
+.thread-fill { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--color-crimson); transform-origin: top; transform: scaleY(var(--p, 0)); will-change: transform; }
+.thread-drop { position: absolute; left: -2px; width: 16px; height: 20px; transform: translateY(-50%); z-index: 2; pointer-events: none; }
+.marker { position: absolute; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-paper); border: 2px solid var(--color-crimson); z-index: 1; }
+
+.sec { position: relative; padding-left: 2.5rem; padding-top: clamp(4.5rem, 10vw, 8rem); }
+.sec .marker { top: calc(clamp(4.5rem, 10vw, 8rem) + 0.75rem); }
+@media (min-width: 768px) { .sec { padding-left: 4rem; } }
+
+.h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.3rem + 3vw, 2.875rem); line-height: 1.12; margin: 0; text-wrap: balance; }
+.h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.2; margin: 0; }
+.measure { max-width: 62ch; }
+
+.chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 1rem; border-radius: 999px; font-weight: 600; }
+
+/* Cut-paper illustration: flat fills with an offset second layer. */
+.paper-cut { filter: drop-shadow(3px 4px 0 color-mix(in srgb, var(--color-plasma) 90%, transparent)); }
+
+.expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.25s ease; }
+.expand[data-open="true"] { grid-template-rows: 1fr; }
+.expand > div { overflow: hidden; }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+
+.sr-only-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+input[type="date"], select {
+  min-height: 2.75rem; padding: 0.25rem 0.75rem; border-radius: 12px;
+  border: 2px solid var(--color-charcoal); background: var(--color-paper); color: var(--color-charcoal);
+  font: inherit; font-size: 1rem;
+}
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; accent-color: var(--color-crimson); flex: none; }
