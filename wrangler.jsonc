@@ -14,11 +14,12 @@
       "binding": "DB",
       "database_name": "donorlink",
       // Replace with the id printed by `wrangler d1 create donorlink` (see docs/DEPLOY.md). Not a secret.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a8304b3c-4a93-40f0-9b8d-eb820da3e239",
       "migrations_dir": "migrations"
     }
   ],
-  "vars": { "LIVE_MODE": "on" }
+  // "off" until Google sign-in is set up (secrets below). Then change to "on" and deploy again.
+  "vars": { "LIVE_MODE": "off" }
   // Secrets (never committed): GOOGLE_CLIENT_ID, ALLOWED_EMAIL_DOMAINS, ADMIN_EMAILS.
   // Locally they go in .dev.vars (see .dev.vars.example); on Cloudflare use `wrangler secret put`.
 }
