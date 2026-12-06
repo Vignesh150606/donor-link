@@ -1,10 +1,24 @@
 {
-  // Static site only (Phase 2). Phase 3 adds "main" and "run_worker_first": ["/api/*"].
+  // One Worker project with Static Assets. The Worker runs only for /api/*; every other request is a static file.
   "name": "donorlink",
+  "main": "src/worker/index.ts",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // Reloading /demo serves index.html, and the app picks the page from the path.
-    "not_found_handling": "single-page-application"
-  }
+    // Reloading /demo or /app serves index.html, and the app picks the page from the path.
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "donorlink",
+      // Replace with the id printed by `wrangler d1 create donorlink` (see docs/DEPLOY.md). Not a secret.
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": { "LIVE_MODE": "on" }
+  // Secrets (never committed): GOOGLE_CLIENT_ID, ALLOWED_EMAIL_DOMAINS, ADMIN_EMAILS.
+  // Locally they go in .dev.vars (see .dev.vars.example); on Cloudflare use `wrangler secret put`.
 }

@@ -198,3 +198,25 @@ use a fixed list of areas.
 
 Seed dates are offsets from today, so the story reads the same every day. Unit tests fix the clock
 to 13 Dec 2026 instead of relying on the real date.
+
+## Added in Phase 3 (in progress)
+
+### D-26. D-14 resolved: `/api/*` reaches the Worker (Low)
+
+Under `wrangler dev` with `run_worker_first = ["/api/*"]`: `/api/typo` returned the Worker's JSON (401 when signed out), not `index.html`; `/demo` returned the SPA page. Verified 2026-12-06 on wrangler 4.171.0 (local only, not deployed).
+
+### D-27. The live screens are separate from the demo screens (Medium)
+
+PLAN promised one `DataAdapter` with two implementations. The demo UI is built on its in-memory engine and the live UI (`src/live`) calls the API, so the two do not share screens. Cheaper and simpler, but a UI change must be made twice.
+
+### D-28. Google sign-in is untested end to end (High)
+
+The server-side token check is tested with a locally signed token and fake keys. Nothing has been tried with a real Google client ID, the Google button, or a real college account. Needs your OAuth client ID.
+
+### D-29. No push yet; inbox only (Medium, Phase 4)
+
+Sends create inbox rows (`channel = inbox`). "Thank you" rows could be duplicated if two coordinators record the same donation at the very same instant; the donation itself is unique.
+
+### D-30. Demo has 24 donors, not about 40 (Low)
+
+The brief asked for about 40 in the demo; Phase 2 shipped 24.

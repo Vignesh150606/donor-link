@@ -1,0 +1,4 @@
+# Copy to .dev.vars (git-ignored) for `wrangler dev`. Use your own values. Never commit .dev.vars.
+GOOGLE_CLIENT_ID=your-client-id.apps.googleusercontent.com
+ALLOWED_EMAIL_DOMAINS=college.example
+ADMIN_EMAILS=admin@college.example
