@@ -123,9 +123,9 @@ allowed to be asked, and tracks the answers.
 - **The inbox is the record.** Every request is written to the inbox first. The push is best effort. If it fails, the donor still sees the request when they open the app, and the coordinator's list shows `push_result = failed`.
 - **Who gets pushed.** Only donors the server already allowed to be asked, who ticked "Send me notifications", have not muted them, and have a phone registered. Unticking notifications deletes every registered phone at once. A dead address (the push service says 404 or 410) is deleted.
 - **Safety on addresses.** The server only stores and calls addresses on the four known push services over https. Otherwise a signed-in user could make our Worker call any website.
-- **Quiet hours.** A request follows the existing quiet-hours rule. "Request closed" and "Thank you" pushes are skipped 22:00 to 07:00 IST (the inbox still gets them).
-- **Limits.** At most 25 phones are pushed per coordinator action (Cloudflare's free plan allows 50 outgoing calls per request). Anyone beyond that still has the inbox.
-- **Install and offline.** The app has a manifest (name, colours, icons) so it can be installed. The service worker saves static files (scripts, styles, fonts, icons) and nothing else. It never touches `/api/*`, which a test checks by looking inside the cache. If the network is down, a plain "You are offline" page shows.
+- **Only requests are pushed.** "Request closed" and "Thank you" go to the inbox only. A push is contact, and someone who just donated is cooling down, so by the never-contacted rule they get no push. A request follows the existing quiet-hours rule.
+- **Limits.** One send is at most 25 donors (the "donors per send" setting), so at most 25 outgoing push calls, inside Cloudflare's free-plan limit of 50.
+- **Install and offline.** The app has a manifest (name, colours, icons) so it can be installed. The service worker saves only build-named files (scripts, styles, fonts) and nothing else. It never touches `/api/*`, which a test checks by looking inside the cache. If the network is down, a plain "You are offline" page shows.
 - **Honest limits.** Nothing has been received on a real phone yet (DEVICE_TEST.md). iPhone alerts need iOS 16.4 or later and the app added to the Home Screen; that is unverified. The "you can donate again" push (`eligible`) and the daily reminder job are not built.
 
 ## Things I would say honestly in the interview

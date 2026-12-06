@@ -159,45 +159,35 @@ describe('push when a request is sent', () => {
   });
 });
 
-describe('push for closing a request and for thanks', () => {
-  it('tells the people asked who have not donated that the request closed', async () => {
+describe('closing a request and thanking donors stay inbox-only', () => {
+  it('sends no push when a request is closed, but the inbox row is written', async () => {
     const { h, admin, subscribe, calls } = await setup();
     const a = await h.donor('asha@college.example');
-    const b = await h.donor('bala@college.example');
-    await subscribe(a.cookie, 1); await subscribe(b.cookie, 2);
-    const sent = await h.json('POST', '/api/admin/requests', { cookie: admin, body: { ...request, donorIds: [a.id, b.id] } });
-    await h.json('POST', '/api/admin/donations', { cookie: admin, body: { donorIds: [a.id], donatedOn: TODAY, kind: 'emergency', requestId: sent.data.requestId } });
+    await subscribe(a.cookie, 1);
+    const sent = await h.json('POST', '/api/admin/requests', { cookie: admin, body: { ...request, donorIds: [a.id] } });
     calls.length = 0;
     await h.json('POST', `/api/admin/requests/${sent.data.requestId}/close`, { cookie: admin, body: { status: 'fulfilled' } });
-    expect(calls).toEqual([{ endpoint: subscription(2).endpoint, kind: 'closed', donorId: b.id }]);
+    expect(calls).toEqual([]);
+    expect((await h.env.DB.prepare("SELECT COUNT(*) AS n FROM notifications_inbox WHERE kind = 'closed'").first<{ n: number }>())!.n).toBe(1);
   });
 
-  it('sends a thank-you push when a donation is recorded, once per recording', async () => {
+  it('sends no push when a donation is recorded (the donor is cooling down), but the thank-you is in the inbox', async () => {
     const { h, admin, subscribe, calls } = await setup();
     const a = await h.donor('asha@college.example');
     await subscribe(a.cookie, 1);
-    const body = { donorIds: [a.id], donatedOn: TODAY, kind: 'camp' };
-    await h.json('POST', '/api/admin/donations', { cookie: admin, body });
-    expect(calls).toEqual([{ endpoint: subscription(1).endpoint, kind: 'thanks', donorId: a.id }]);
-    await h.json('POST', '/api/admin/donations', { cookie: admin, body }); // same donor, same date, same kind
-    expect(calls).toHaveLength(1);
-  });
-
-  it('keeps closing and thank-you pushes out of quiet hours (the inbox still gets them)', async () => {
-    const { h, admin, subscribe, calls } = await setup();
-    const a = await h.donor('asha@college.example');
-    await subscribe(a.cookie, 1);
-    h.clock.now = new Date(Date.UTC(2026, 11, 13, 17, 0, 0)); // 22:30 IST
     await h.json('POST', '/api/admin/donations', { cookie: admin, body: { donorIds: [a.id], donatedOn: TODAY, kind: 'camp' } });
-    expect(calls).toHaveLength(0);
+    expect(calls).toEqual([]);
     expect((await h.env.DB.prepare("SELECT COUNT(*) AS n FROM notifications_inbox WHERE kind = 'thanks'").first<{ n: number }>())!.n).toBe(1);
   });
 
-  it('pushes to at most 25 phones in one call', async () => {
+  it('an unavailable donor who is already asked is not pushed again by a later request to someone else', async () => {
     const { h, admin, subscribe, calls } = await setup();
-    const ids: number[] = [];
-    for (let i = 0; i < 30; i++) { const d = await h.donor(`d${i}@college.example`); await subscribe(d.cookie, i); ids.push(d.id); }
-    await h.json('POST', '/api/admin/donations', { cookie: admin, body: { donorIds: ids, donatedOn: TODAY, kind: 'camp' } });
-    expect(calls).toHaveLength(25);
+    const away = await h.donor('away@college.example');
+    const ok = await h.donor('ok@college.example');
+    await subscribe(away.cookie, 1); await subscribe(ok.cookie, 2);
+    await h.json('POST', '/api/donor/unavailable', { cookie: away.cookie, body: { days: 14 } });
+    const res = await h.json('POST', '/api/admin/requests', { cookie: admin, body: { ...request, donorIds: [away.id, ok.id] } });
+    expect(res.data.sent).toEqual([ok.id]);
+    expect(calls.map((c) => c.donorId)).toEqual([ok.id]);
   });
 });

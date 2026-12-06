@@ -1,7 +1,7 @@
 /* DonorLink service worker.
-   1. Caches static files only. It never touches /api/*, so a donor's data is never stored by the worker.
+   1. Caches build-hashed static files only. It never touches /api/*, so a donor's data is never stored by the worker.
    2. Shows a notification when a push arrives. The push carries only a kind code; the wording lives here. */
-const STATIC = 'donorlink-static-v1';
+const STATIC = 'donorlink-static-v2';
 // A folder, not offline.html: Cloudflare redirects /offline.html to /offline, and a redirect cannot be served as a page.
 const OFFLINE = '/offline/';
 const TEXT = {
@@ -33,7 +33,9 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(fetch(req).catch(() => caches.match(OFFLINE)));
     return;
   }
-  // Static files (hashed scripts, styles, fonts, icons): cache first, filled on first use.
+  // Only files whose name never changes content: hashed scripts and styles in /assets/ and the fonts.
+  // Everything else (icons, manifest, favicon) goes to the browser, so a later change always reaches people.
+  if (!url.pathname.startsWith('/assets/') && !url.pathname.startsWith('/fonts/')) return;
   event.respondWith(
     caches.open(STATIC).then((cache) =>
       cache.match(req).then((hit) => hit || fetch(req).then((res) => {

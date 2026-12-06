@@ -27,7 +27,7 @@ Choices made without asking, so you can overrule them. Newest at the bottom. Pha
 | A-26 | Donor deletion also deletes their donations and removes their user row; the audit log keeps only the numeric id | DPDP erasure; monthly counts lose those donations | 3 |
 | A-27 | Quiet hours are refused (409), not queued; the coordinator sends after 07:00 | PLAN "flag, not queue"; no cron yet | 3 |
 | A-28 | SQL uses `INSERT ... SELECT ... WHERE id IN (...)` with at most 80 ids per call | D1 allows 100 bound values per statement | 3 |
-| A-30 | Closed and thank-you pushes are service messages, not asks, so they may reach cooling-down donors who ticked notifications; they follow quiet hours | The "never contacted" rule is about requests to donate (D-37) | 4 |
+| A-30 | Only `request` is pushed; closed and thank-you messages are inbox-only | A push is contact, and the never-contacted rule has no override (D-37) | 4 |
 | A-31 | The push payload is `{"k":"<kind>"}` and the words live in `public/sw.js` | PLAN default (c): a payload-less push cannot say which of four texts to show | 4 |
 | A-29 | The Register buttons on the awareness site keep pointing at `#how` until real Google sign-in is tried with the owner's client ID | Sending visitors to a sign-in that has never worked is worse than a page that says registration opens soon | 3 |
 | A-20 | Unavailable-until and eligible-from dates are inclusive: the donor is available ON that date | One rule for every date in the engine | 1 |

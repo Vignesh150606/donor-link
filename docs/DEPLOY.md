@@ -1,6 +1,6 @@
 # Deploying the static site and demo (free, no card)
 
-Status: **first deploy done 2026-12-06** with `wrangler@4.171.0` to https://donorlink.get-it-campus.workers.dev (D1 `donorlink` created and migrated; `LIVE_MODE` is `off` until Google sign-in is set up, so `/app` and `/admin` show the busy page). Secrets are not set yet. Original note: I did not deploy anything when this was first written. What I did verify (2026-12-06):
+Status: **first deploy done 2026-12-06** with `wrangler@4.171.0` to https://donorlink.<your-subdomain>.workers.dev (D1 `donorlink` created and migrated; `LIVE_MODE` is `off` until Google sign-in is set up, so `/app` and `/admin` show the busy page). Secrets are not set yet. Original note: I did not deploy anything when this was first written. What I did verify (2026-12-06):
 `pnpm build` works, and `wrangler dev` serves `dist/` with `/` and `/demo` returning the app
 (HTTP 200) and unknown paths falling back to `index.html`. The deploy step itself, the
 account sign-up and the "no card needed" claim for the free Workers plan are **UNVERIFIED**

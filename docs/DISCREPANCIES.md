@@ -247,9 +247,9 @@ Crimson-led palette replaced by ink blue and marigold to look different from the
 
 The free plan allows about 10 ms of CPU per request. Each push does a key generation, a key agreement, three key derivations and an encryption (the signing token is cached per instance). I expect about a millisecond each, so a send of 10 should fit, but I have **not measured it**. Nothing here can be measured until real pushes run on the deployed Worker. If sends fail or are cut off, lower "donors per send" in Settings (the inbox still has every request). The failure shows as `push_result = failed`, never as a lost request.
 
-### D-37. "Closed" and "thank you" pushes go to people who may be cooling down (Low, decision A-30)
+### D-37. Closed and thank-you messages are inbox-only, not pushed (Low, decision A-30)
 
-The rule says cooling-down donors are never contacted. I read that as "never asked to donate". A thank-you goes to someone who has just donated, so they are always cooling down. These two messages ask for nothing and go only to donors who ticked notifications. If you read the rule more strictly, remove the `thanks` push in `admin.ts` (one line); the inbox row stays.
+The hard rule says cooling-down, unavailable and no-consent donors are never contacted, with no override. A push is contact. A thank-you always goes to someone who has just donated (so cooling down), and a "closed" message could reach a donor who has since marked themselves unavailable. So only `request` is pushed, and only to donors the ranking already allowed. The inbox still shows the other kinds. The service worker still knows the four kinds, so changing this later is two lines in `admin.ts`; QUESTIONS Q7 asks you.
 
 ### D-38. "You can donate again" push and the daily job are not built (Medium)
 
@@ -258,7 +258,3 @@ PLAN listed an optional daily cron for `eligible` pushes. The server never store
 ### D-39. iPhone push is unverified (High for the iPhone claim)
 
 D-09 stays open. iOS delivers web push only to an installed Home Screen app, on iOS 16.4 or later. The app tells iPhone users this. Run DEVICE_TEST.md before saying anything about iPhones in the submission.
-
-### D-40. Push pushes only the first 25 phones per action (Low)
-
-Closing a request or recording a camp of 80 donors pushes to at most 25 phones. The rest see it in the inbox. Fine for a campus; the scale path is a queue (SCALING in Phase 5).

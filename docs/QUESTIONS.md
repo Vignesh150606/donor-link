@@ -54,3 +54,10 @@ Anyone with a college account who knows an imported person's phone number can re
 - **Default:** accept for the campus prototype and say so honestly in the interview.
 - Alternative: add a "coordinator confirms claim" step before the donor can be contacted.
 
+## Q7. Push "request closed" and "thank you" too? (Phase 4)
+
+A push is contact, and the rule says cooling-down and unavailable donors are never contacted (a thank-you always goes to someone who is cooling down).
+
+- **Default:** no. Only blood requests are pushed; the other messages are in the inbox.
+- Alternative: allow them for donors who ticked notifications. That is a stricter reading you would have to explain in the interview.
+

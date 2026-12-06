@@ -4,7 +4,7 @@ import {
   type BloodGroup, type Candidate, type Urgency,
 } from '../domain';
 import { audit, isIntArray, marks, type Ctx } from './ctx';
-import { PUSH_PER_CALL, pushToDonors } from './push';
+import { pushToDonors } from './push';
 import { DONOR_WITH_STATS, candidatePool, donorAskable, eraseDonor, recentSince, safeStatus, toCandidate, type DonorRow } from './donors';
 import { fail, inQuietHours, json } from './http';
 import { cleanSettings, loadSettings, saveSettings } from './settings';
@@ -271,8 +271,6 @@ export function adminRoutes(route: Register): void {
       `INSERT INTO notifications_inbox (donor_id, request_id, kind, created_at)
        SELECT donor_id, request_id, 'closed', ? FROM request_recipients WHERE request_id = ? AND donated_at IS NULL`,
     ).bind(at, id).run();
-    const asked = await c.db.prepare('SELECT donor_id FROM request_recipients WHERE request_id = ? AND donated_at IS NULL LIMIT ?').bind(id, PUSH_PER_CALL).all<{ donor_id: number }>();
-    await pushToDonors(c, asked.results.map((r) => r.donor_id), 'closed', id);
     await audit(c.db, c.now, c.user.id, `request_${outcome}`, 'request', id, null);
     return json({ ok: true });
   });
@@ -301,7 +299,6 @@ export function adminRoutes(route: Register): void {
       ];
       if (requestId !== null) stmts.push(c.db.prepare(`UPDATE request_recipients SET response = 'yes', donated_at = ? WHERE request_id = ? AND donor_id IN (${marks(fresh.length)})`).bind(at, requestId, ...fresh));
       await c.db.batch(stmts);
-      await pushToDonors(c, fresh, 'thanks', requestId);
       await audit(c.db, c.now, c.user.id, 'donations_recorded', 'donation', null, `${fresh.length} donors, ${kind}, ${donatedOn}`);
     }
     return json({ recorded: fresh.length, alreadyRecorded: ids.length - fresh.length });

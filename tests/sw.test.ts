@@ -63,12 +63,19 @@ describe('service worker: never touches the API', () => {
     expect(sw.net).toEqual([]);
   });
 
-  it('caches static files and fills the cache on first use', async () => {
+  it.each(['https://app.test/favicon.svg', 'https://app.test/manifest.webmanifest', 'https://app.test/icons/icon-192.png', 'https://app.test/sw.js'])('%s is not cached (it can change without a new file name)', (url) => {
+    const sw = load();
+    expect(sw.fetchEvent(url).handled).toBe(false);
+  });
+
+  it('caches build-hashed files and fonts, filling the cache on first use', async () => {
     const sw = load();
     const e = sw.fetchEvent('https://app.test/assets/index-abc123.js');
     expect(e.handled).toBe(true);
     await e.done();
     expect(sw.puts).toEqual(['/assets/index-abc123.js']);
+    const f = sw.fetchEvent('https://app.test/fonts/young-serif-latin-400.woff2');
+    expect(f.handled).toBe(true);
   });
 
   it('navigations go to the network, with the offline page as the fallback', async () => {

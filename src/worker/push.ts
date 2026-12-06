@@ -146,8 +146,10 @@ export const PUSH_PER_CALL = 25;
 /**
  * Pushes `kind` to the given donors' phones, best effort. The inbox row is written by the caller and is the
  * record of truth, so a failed or skipped push never loses a message. Returns how many donors were reached.
- * Only donors who agreed to notifications and have not muted them are pushed. Closing and thank-you
- * messages are skipped during quiet hours; a request is already gated by the send rules.
+ * Only donors who agreed to notifications and have not muted them are pushed. Today only `request` is pushed,
+ * to donors the send rules already allowed (not cooling down, available, consented). "Closed" and "thank you"
+ * stay inbox-only: a push is contact, and those donors may be cooling down (DISCREPANCIES D-37).
+ * Any other kind is skipped during quiet hours.
  */
 export async function pushToDonors(c: Pick<Ctx, 'db' | 'now' | 'today' | 'sender' | 'settings'>, donorIds: number[], kind: PushKind, requestId: number | null): Promise<number> {
   if (!c.sender || donorIds.length === 0) return 0;

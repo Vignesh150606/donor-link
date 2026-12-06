@@ -6,7 +6,7 @@ service, and the service worker and offline page in desktop Chrome. I have **not
 
 ## Before you start (once)
 
-1. A deployed HTTPS address (the Worker is already at `https://donorlink.get-it-campus.workers.dev`; use your own domain later).
+1. A deployed HTTPS address (first deploy is at `https://donorlink.<your-subdomain>.workers.dev`, printed by `wrangler deploy`).
 2. Google sign-in working: your OAuth client ID is set as the `GOOGLE_CLIENT_ID` secret, your college domain is in
    `ALLOWED_EMAIL_DOMAINS`, your email is in `ADMIN_EMAILS`, and `LIVE_MODE` in `wrangler.jsonc` is `"on"` (then deploy again).
 3. VAPID keys are set as secrets (`VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`). See DEPLOY.md, "Web Push".
@@ -25,8 +25,8 @@ service, and the service worker and offline page in desktop Chrome. I have **not
 | 6 | On a computer, sign in as coordinator at `/admin`, New request for the donor's group, select the donor, send. | Coordinator sees "sent". | | |
 | 7 | Lock the phone. Wait up to 1 minute. | Notification **"Blood request: tap to view"**. Nothing else on the lock screen (no group, place or name). | | |
 | 8 | Tap the notification. | App opens at `/app` and the request is listed. | | |
-| 9 | Coordinator: close the request. | Notification **"Request closed"** (if not 22:00 to 07:00 IST). | | |
-| 10 | Coordinator: record a donation for the donor. | Notification **"Thank you for donating"**. | | |
+| 9 | Coordinator: close the request. | **No** notification (by design). Open the app: "Request closed" is in the list. | | |
+| 10 | Coordinator: record a donation for the donor. | **No** notification (the donor is cooling down). Open the app: "Thank you for donating" is in the list. | | |
 | 11 | Phone: turn airplane mode on, open the app from the icon. | "You are offline" page, no crash. | | |
 | 12 | Phone: turn on airplane mode, then off. Open `/app`. | Page loads normally again. | | |
 | 13 | Donor: untick "Send me notifications". Coordinator sends another request. | No notification on the phone; the request is only in the inbox. | | |
