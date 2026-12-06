@@ -59,3 +59,10 @@ for (const [name, path, admin] of [['donor page', '/app', false], ['coordinator 
     }
   });
 }
+
+test('signed-out app page leads to the practice demo', async ({ page }) => {
+  await page.route('**/api/**', (route) => route.fulfill({ status: 401, contentType: 'application/json', body: '{"error":"Sign in first"}' }));
+  await page.goto('/app');
+  await expect(page.getByRole('heading', { name: 'Sign in with Google' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Try the practice demo' })).toHaveAttribute('href', '/demo');
+});

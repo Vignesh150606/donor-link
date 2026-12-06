@@ -132,7 +132,7 @@ allowed to be asked, and tracks the answers.
 
 - **Home leads into the app.** The home page has one main button, "Open the app". The practice demo is linked from inside the app (the sign-in page and the app header), not from the home page, so a visitor is not asked to choose between two things.
 - **Any Google account.** Sign-in checks that Google vouches for the email address. It no longer checks the college domain (`ALLOWED_EMAIL_DOMAINS` is `*`). Coordinators are still a short list of emails kept in a secret (`ADMIN_EMAILS`), so a stranger cannot become one.
-- **Privacy page** (`/privacy`) says in plain words what is kept (name, phone, blood group, last donation date, choices), what is not (patient details, location, health records), who sees it, and how to leave. Google needs this address to publish the sign-in app.
+- **Privacy page** (`/privacy`) says in plain words what is kept (name, phone, blood group, last donation date, choices), what is not (patient details, GPS or live location, health records), who sees it, and how to leave. Google needs this address to publish the sign-in app.
 - **Accessibility checks.** An automated checker (axe) runs over every screen at laptop and phone width. It found nothing, and a self-test proves it can find problems. Manual checks with a screen reader are not done (docs/ACCESSIBILITY.md).
 - **Honest limits.** Nobody has finished a Google sign-in on the deployed app. No message has reached a real phone.
 
