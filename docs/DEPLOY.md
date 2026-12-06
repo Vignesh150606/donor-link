@@ -136,7 +136,7 @@ pnpm dlx wrangler@4.171.0 secret put ALLOWED_EMAIL_DOMAINS
 pnpm dlx wrangler@4.171.0 secret put ADMIN_EMAILS
 ```
 
-   `ALLOWED_EMAIL_DOMAINS` is the college domain (comma-separated for several). `ADMIN_EMAILS` is the coordinator's college email; it gets the Coordinator page, and anyone else on the list too. Removing an email removes access on the next click.
+   `ALLOWED_EMAIL_DOMAINS` is the college domain (comma-separated for several), or `*` to allow any Google account (see DISCREPANCIES D-41). `ADMIN_EMAILS` is the coordinator's college email; it gets the Coordinator page, and anyone else on the list too. Removing an email removes access on the next click.
 3. **Switch on:** in `wrangler.jsonc` change `LIVE_MODE` to `"on"`, and in `src/config/routes.ts` change `register` from `'#how'` to `'/app'` (A-29), then `pnpm build` and `pnpm dlx wrangler@4.171.0 deploy`.
 4. **Check:** open `/app` on a laptop and a phone, sign in with a college account, register with a fictional number. Open `/admin` as the coordinator and look at the donor list. Then follow `docs/DEVICE_TEST.md`.
 

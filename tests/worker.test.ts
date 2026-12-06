@@ -537,3 +537,16 @@ describe('D1 free-plan limits (the test database counts queries and bound values
     }
   });
 });
+
+describe('allowing any Google account (ALLOWED_EMAIL_DOMAINS="*")', () => {
+  it('lets a verified gmail account sign in, but still refuses an unverified email and keeps admin to the list', async () => {
+    const h = harness({ env: { ALLOWED_EMAIL_DOMAINS: '*' } });
+    const cookie = await h.login('student@gmail.com', { claims: { hd: undefined } });
+    const me = await h.json('GET', '/api/me', { cookie });
+    expect(me.status).toBe(200);
+    expect(me.data.isAdmin).toBe(false);
+    await expect(h.login('x@gmail.com', { claims: { email_verified: false } })).rejects.toThrow(/login failed: 401/);
+    const admin = await h.login(ADMIN);
+    expect((await h.json('GET', '/api/me', { cookie: admin })).data.isAdmin).toBe(true);
+  });
+});

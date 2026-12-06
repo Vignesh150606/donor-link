@@ -31,7 +31,7 @@ export class AuthError extends Error {}
 
 /**
  * Checks signature (RS256), issuer, audience, expiry, verified email, allowed domain (both the
- * `hd` claim and the email's domain) and the nonce. Throws AuthError with a safe message.
+ * `hd` claim and the email's domain; the single entry `*` allows any verified Google account) and the nonce. Throws AuthError with a safe message.
  */
 export async function verifyGoogleIdToken(
   token: string, opts: { clientId: string; domains: string[]; nonce: string; now: Date; jwks: JwksSource },
@@ -56,8 +56,11 @@ export async function verifyGoogleIdToken(
   const email = typeof payload.email === 'string' ? payload.email.toLowerCase() : '';
   const domain = email.split('@')[1] ?? '';
   const allowed = opts.domains.map((d) => d.toLowerCase());
-  if (!email || !allowed.includes(domain)) throw new AuthError('Email domain not allowed');
-  if (typeof payload.hd !== 'string' || !allowed.includes(payload.hd.toLowerCase())) throw new AuthError('Not a college account');
+  // "*" means any Google account with a verified email (checked above). Otherwise only the listed domains.
+  if (!allowed.includes('*')) {
+    if (!email || !allowed.includes(domain)) throw new AuthError('Email domain not allowed');
+    if (typeof payload.hd !== 'string' || !allowed.includes(payload.hd.toLowerCase())) throw new AuthError('Not a college account');
+  } else if (!email) throw new AuthError('Email domain not allowed');
   if (typeof payload.sub !== 'string') throw new AuthError('Malformed token');
   return { sub: payload.sub, email, name: typeof payload.name === 'string' && payload.name ? payload.name : email.split('@')[0]! };
 }

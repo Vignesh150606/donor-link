@@ -258,3 +258,8 @@ PLAN listed an optional daily cron for `eligible` pushes. The server never store
 ### D-39. iPhone push is unverified (High for the iPhone claim)
 
 D-09 stays open. iOS delivers web push only to an installed Home Screen app, on iOS 16.4 or later. The app tells iPhone users this. Run DEVICE_TEST.md before saying anything about iPhones in the submission.
+
+### D-41. Any Google account may register when `ALLOWED_EMAIL_DOMAINS` is `*` (Medium)
+
+Owner's request (2026-12-06): not only the college domain. With `*`, any Google account with a verified email can sign in and register, so fake or non-student sign-ups are possible, and D-31 (claiming an imported record by knowing its phone number) now applies to anyone with a Google account. Coordinators stay limited to `ADMIN_EMAILS`. Phone numbers are not verified (no SMS). Mitigations: coordinators see everyone and can block; imported records need the claimant to match the phone. To go back to college-only, set the secret to the college domain; no code change.
+
