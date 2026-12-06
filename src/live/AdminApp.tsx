@@ -103,9 +103,7 @@ function Donors() {
   async function load(from: number | null, replace: boolean) {
     setLoading(true);
     try {
-      const p = new URLSearchParams({ q, group, status });
-      if (from) p.set('cursor', String(from));
-      const r = await api<{ donors: Card[]; nextCursor: number | null }>('GET', `/api/admin/donors?${p}`);
+      const r = await api<{ donors: Card[]; nextCursor: number | null }>('POST', '/api/admin/donors/search', { q, group, status, cursor: from ?? 0 });
       setRows((old) => (replace ? r.donors : [...old, ...r.donors]));
       setCursor(r.nextCursor);
     } catch (e) { setNote(msg(e)); }

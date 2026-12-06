@@ -121,7 +121,7 @@ function Dashboard({ me, refresh }: { me: Me; refresh: () => void }) {
     setError('');
     try { await fn(); refresh(); inbox.refresh(); } catch (e) { setError(e instanceof ApiError ? e.message : 'That did not work.'); }
   };
-  const away = d.unavailableUntil && d.unavailableUntil > new Date().toISOString().slice(0, 10);
+  const away = d.unavailableUntil && d.unavailableUntil > new Date(Date.now() + 19_800_000).toISOString().slice(0, 10);
 
   if (inbox.error?.busy) return <Busy error={inbox.error} />;
   return (

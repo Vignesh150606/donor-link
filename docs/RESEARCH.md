@@ -172,5 +172,16 @@ cron minimum frequency; precedence between `not_found_handling = "single-page-ap
 
 1. Primary NBTC text for interval, haemoglobin, weight, deferrals (site unreachable).
 2. Shelf life of red cells and platelets, and the 8-10 minute donation time (no source read).
-3. Wrangler version, D1 batch limit, SPA/`run_worker_first` precedence, CPU cost of WebCrypto.
+3. CPU cost of WebCrypto on the free plan (wrangler version, SPA/`run_worker_first` precedence and D1 limits are now read, see 7).
 4. iOS push delivery (with a kind-code payload, and without any payload).
+
+## 7. D1 and Workers free-plan limits that shaped the Phase 3 code (read 2026-12-06)
+
+Sources: https://developers.cloudflare.com/d1/platform/limits/ and https://developers.cloudflare.com/workers/platform/limits/ (read 2026-12-06).
+
+- 100 bound parameters per SQL statement.
+- 50 queries per Worker invocation on the Free plan. A `db.batch()` counts as one query.
+- 100 KB maximum SQL statement length; 30 s maximum query duration.
+- 50 subrequests per invocation on Free.
+- Design response: `INSERT ... SELECT ... WHERE id IN (...)` with at most 80 ids (A-28), 20-row import batches, and a test shim that throws on more than 100 bound values or more than 50 queries in one API call (`tests/helpers/d1.ts`, `tests/helpers/worker.ts`).
+- Limits can change; re-read before the final deploy.

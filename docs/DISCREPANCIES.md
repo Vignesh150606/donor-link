@@ -220,3 +220,19 @@ Sends create inbox rows (`channel = inbox`). "Thank you" rows could be duplicate
 ### D-30. Demo has 24 donors, not about 40 (Low)
 
 The brief asked for about 40 in the demo; Phase 2 shipped 24.
+
+### D-31. A college account can claim an imported record if it knows the phone number (Medium)
+
+An imported donor is "awaiting confirmation". When someone signs in and registers with the same phone number, the server links the record to them. Anyone with a college account who knows an imported person's phone number could claim that record. Mitigation today: the claimant still has to tick every declaration and consent, and a coordinator sees the donor in the list and can block them. A stronger fix (a one-time code, or a coordinator confirming the claim) needs SMS or email, which are out of scope. Decision for the owner: accept for the campus prototype, or add a "coordinator confirms claim" step.
+
+### D-32. Live screens that the API supports but the UI does not have (Medium)
+
+Not built in Phase 3: a donor "edit my details" screen (the API `POST /api/donor` updates an existing record), a donor mute control (`/api/donor/mute` exists), coordinator editing of a donor, and a per-donor donation or response history. Donors can still use unavailable for 14 days and delete my data. Cut to keep Phase 3 reviewable; each is a small screen on top of an existing endpoint.
+
+### D-33. Donor search is a POST (Low)
+
+`POST /api/admin/donors/search` instead of GET, so blood groups, names and phone fragments never appear in a URL, a log line or browser history (hard rule). Not cacheable, which does not matter here.
+
+### D-34. The live screens are checked against mocked API replies only (Medium)
+
+`e2e/live-screens.spec.ts` renders `/app` and `/admin` with `page.route` mocks to prove no screen crashes on real-shaped data. It does not prove the real Worker and the real screens agree on field names; that is only covered by types and by hand testing after deploy.

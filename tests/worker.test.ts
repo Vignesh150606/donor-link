@@ -136,7 +136,7 @@ describe('who can see what', () => {
   it('a donor cannot use any admin endpoint', async () => {
     const { h } = await setup();
     const a = await h.donor('asha@college.example');
-    for (const [m, p] of [['GET', '/api/admin/donors'], ['GET', '/api/admin/stats'], ['GET', '/api/admin/export.csv'], ['GET', '/api/admin/audit'], ['GET', '/api/admin/settings'], ['POST', '/api/admin/requests/preview'], ['POST', '/api/admin/import']] as const) {
+    for (const [m, p] of [['POST', '/api/admin/donors/search'], ['GET', '/api/admin/stats'], ['GET', '/api/admin/export.csv'], ['GET', '/api/admin/audit'], ['GET', '/api/admin/settings'], ['POST', '/api/admin/requests/preview'], ['POST', '/api/admin/import']] as const) {
       expect((await h.call(m, p, { cookie: a.cookie, body: m === 'POST' ? {} : undefined })).status, `${m} ${p}`).toBe(403);
     }
   });
@@ -145,7 +145,7 @@ describe('who can see what', () => {
     const { h, admin } = await setup();
     const a = await h.donor('asha@college.example');
     const b = await h.donor('ravi@college.example');
-    const list = await h.json('GET', '/api/admin/donors', { cookie: admin });
+    const list = await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: {} });
     expect(list.data.donors).toHaveLength(2);
     expect(list.data.donors[0].phone).toMatch(/^\+91\d{10}$/);
     const mine = await h.json('GET', '/api/me', { cookie: a.cookie });
@@ -381,7 +381,7 @@ describe('consent withdrawal and deletion', () => {
     const { h, admin } = await setup();
     const a = await h.donor('asha@college.example');
     expect((await h.json('DELETE', `/api/admin/donors/${a.id}`, { cookie: admin })).status).toBe(200);
-    expect((await h.json('GET', '/api/admin/donors', { cookie: admin })).data.donors).toHaveLength(0);
+    expect((await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: {} })).data.donors).toHaveLength(0);
     const audit = await h.json('GET', '/api/admin/audit', { cookie: admin });
     expect(audit.data.entries[0].action).toBe('donor_deleted');
   });
@@ -486,13 +486,39 @@ describe('live mode, settings, health and reports', () => {
   it('lists donors with filters and keyset paging of 30', async () => {
     const { h, admin } = await setup();
     for (let i = 0; i < 32; i++) await h.donor(`s${i}@college.example`, { bloodGroup: i % 2 === 0 ? 'O+' : 'A+' });
-    const first = (await h.json('GET', '/api/admin/donors', { cookie: admin })).data;
+    const first = (await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: {} })).data;
     expect(first.donors).toHaveLength(30);
-    const next = (await h.json('GET', `/api/admin/donors?cursor=${first.nextCursor}`, { cookie: admin })).data;
+    const next = (await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: { cursor: first.nextCursor } })).data;
     expect(next.donors).toHaveLength(2);
     expect(next.nextCursor).toBeNull();
-    const group = (await h.json('GET', '/api/admin/donors?group=A%2B', { cookie: admin })).data;
+    const group = (await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: { group: 'A+' } })).data;
     expect(group.donors).toHaveLength(16);
-    expect((await h.json('GET', '/api/admin/donors?q=s31', { cookie: admin })).data.donors).toHaveLength(1);
+    expect((await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: { q: 's31' } })).data.donors).toHaveLength(1);
+  });
+});
+
+describe('D1 free-plan limits (the test database counts queries and bound values)', () => {
+  it('imports the largest allowed file and records the largest camp in one call each', async () => {
+    const { h, admin } = await setup();
+    const lines = ['name,phone,blood_group'];
+    for (let i = 0; i < 500; i++) lines.push(`Donor ${i},${9100000000 + i},O+`);
+    const imp = await h.json('POST', '/api/admin/import', { cookie: admin, body: { csv: lines.join('\n'), commit: true, attested: true } });
+    expect(imp.status).toBe(200);
+    expect(imp.data.imported).toBe(500);
+    const ids = Array.from({ length: 80 }, (_, i) => i + 1);
+    const camp = await h.json('POST', '/api/admin/donations', { cookie: admin, body: { donorIds: ids, donatedOn: '2026-12-10', kind: 'camp' } });
+    expect(camp.data.recorded).toBe(80);
+    expect((await h.json('POST', '/api/admin/donations', { cookie: admin, body: { donorIds: [...ids, 81], donatedOn: '2026-12-10', kind: 'camp' } })).status).toBe(400);
+    expect((await h.json('POST', '/api/admin/donors/search', { cookie: admin, body: {} })).data.donors).toHaveLength(30);
+    expect((await h.json('GET', '/api/admin/stats', { cookie: admin })).data.total).toBe(500);
+  });
+
+  it('never puts a name, phone number or blood group in a URL the app calls', async () => {
+    const files = ['src/live/AdminApp.tsx', 'src/live/DonorApp.tsx', 'src/live/SignIn.tsx', 'src/live/Shell.tsx'];
+    const { readFileSync } = await import('node:fs');
+    for (const f of files) {
+      const src = readFileSync(f, 'utf8');
+      expect(src, f).not.toMatch(/['"`]\/api\/[^'"`]*\?[^'"`]*(q|name|phone|group)=/);
+    }
   });
 });

@@ -112,6 +112,7 @@ allowed to be asked, and tracks the answers.
 - **Donations.** A coordinator's record is "verified". The waiting time uses the latest of the verified and self-reported dates, so a wrong older date never makes someone eligible sooner. Camp mode records up to 80 donors for one date at once, and the same donor and date cannot be recorded twice.
 - **Import.** CSV rows are checked one by one, with errors per line and duplicate phone detection. Imported people are "awaiting confirmation": they cannot be asked until they sign in and agree.
 - **Delete my data** removes the donor, their answers, notifications and donations, and the account. The audit log keeps only a number.
+- **Coordinator search is a POST** so blood groups and names never appear in a web address or log.
 - **Switch-off.** A coordinator can turn the live app off in Settings. Everyone then sees the busy page with a link to the demo; the awareness site and demo are unaffected.
 - **Honest limits.** Google sign-in has not been tried with a real client ID. There is no push yet, only the inbox.
 

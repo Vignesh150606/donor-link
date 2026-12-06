@@ -2,7 +2,7 @@
 import { handleApi } from '../../src/worker/api';
 import type { Jwk } from '../../src/worker/auth';
 import type { Env } from '../../src/worker/env';
-import { testDb } from './d1';
+import { MAX_QUERIES_PER_CALL, testDb, type QueryCounter } from './d1';
 
 const enc = new TextEncoder();
 const b64url = (b: Uint8Array | string): string => {
@@ -42,16 +42,21 @@ export interface Harness {
 export const NOON = new Date(Date.UTC(2026, 11, 13, 6, 0, 0));
 
 export function harness(): Harness {
-  const env: Env = { DB: testDb(), GOOGLE_CLIENT_ID: CLIENT_ID, ALLOWED_EMAIL_DOMAINS: DOMAIN, ADMIN_EMAILS: ADMIN, LIVE_MODE: 'on' };
+  const counter: QueryCounter = { queries: 0 };
+  const env: Env = { DB: testDb(counter), GOOGLE_CLIENT_ID: CLIENT_ID, ALLOWED_EMAIL_DOMAINS: DOMAIN, ADMIN_EMAILS: ADMIN, LIVE_MODE: 'on' };
   const clock = { now: new Date(NOON) };
   const deps = { now: () => clock.now, jwks, log: () => {} };
   let phone = 9000000000;
 
-  const call: Harness['call'] = (method, path, o = {}) => {
+  const call: Harness['call'] = async (method, path, o = {}) => {
     const headers = new Headers({ 'X-DonorLink': '1', ...(o.headers ?? {}) });
     if (o.cookie) headers.set('Cookie', o.cookie);
     if (o.body !== undefined) headers.set('Content-Type', 'application/json');
-    return handleApi(new Request(`https://app.test${path}`, { method, headers, body: o.body === undefined ? undefined : JSON.stringify(o.body) }), env, deps);
+    counter.queries = 0;
+    const res = await handleApi(new Request(`https://app.test${path}`, { method, headers, body: o.body === undefined ? undefined : JSON.stringify(o.body) }), env, deps);
+    // The free plan allows 50 D1 queries per Worker call. Fail the test if any route goes over.
+    if (counter.queries > MAX_QUERIES_PER_CALL) throw new Error(`${method} ${path} used ${counter.queries} D1 queries (limit ${MAX_QUERIES_PER_CALL})`);
+    return res;
   };
   const jsonCall: Harness['json'] = async (method, path, o) => {
     const res = await call(method, path, o);

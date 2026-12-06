@@ -114,12 +114,14 @@ export function adminRoutes(route: Register): void {
     return json({ total: results.length, eligible, cooling, unavailable: away, unconfirmed, noGroup, readyByGroup: ready, lowStock: low, threshold: c.settings.lowStockThreshold, openRequests: open?.n ?? 0, recentDonations: recent.results });
   });
 
-  route('GET', '/api/admin/donors', true, async (c) => {
-    const q = c.url.searchParams.get('q')?.trim() ?? '';
-    const group = c.url.searchParams.get('group');
-    const area = c.url.searchParams.get('area');
-    const wanted = c.url.searchParams.get('status');
-    const cursor = Number(c.url.searchParams.get('cursor') ?? '0') || 0;
+  // POST, not GET: names, phone numbers and blood groups must never appear in a URL (hard rule).
+  route('POST', '/api/admin/donors/search', true, async (c) => {
+    const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+    const q = text(c.body.q);
+    const group = text(c.body.group);
+    const area = text(c.body.area);
+    const wanted = text(c.body.status);
+    const cursor = Number(c.body.cursor ?? 0) || 0;
     const where = ['d.org_id = 1', 'd.id > ?'];
     const args: unknown[] = [recentSince(c.now), cursor];
     if (q) { where.push('(d.name LIKE ? OR d.phone LIKE ?)'); args.push(`%${q}%`, `%${q.replace(/\s/g, '')}%`); }
