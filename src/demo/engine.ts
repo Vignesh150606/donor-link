@@ -1,8 +1,8 @@
 // Demo state and the actions on it. Pure: the clock is part of the state, nothing reads Date.now().
 // All people here are fictional. The rules (who may be asked, in what order) come from src/domain.
 import {
-  DEFAULT_CONTACT_CAP_HOURS, addDays, istDate, rankDonors, status,
-  type BloodGroup, type Candidate, type IsoDate, type RankResult, type Urgency,
+  DEFAULT_CONTACT_CAP_HOURS, addDays, istDate, rankDonors, status, validateLastDonation,
+  type BloodGroup, type Candidate, type IsoDate, type RankResult, type Sex, type Urgency,
 } from '../domain';
 
 export interface DemoDonor extends Candidate {
@@ -209,4 +209,53 @@ export function skipDays(s: DemoState, days: number): DemoState {
 
 export function unread(s: DemoState, donorId: string): number {
   return s.inbox.filter((i) => i.donorId === donorId && !i.read).length;
+}
+
+export interface RegistrationInput {
+  name: string;
+  /** null = "I don't know yet": registered, but never picked for a request. */
+  bloodGroup: BloodGroup | null;
+  sex: Sex;
+  area: string;
+  /** Self-reported last donation, YYYY-MM-DD, or '' for never. */
+  lastDonationOn: string;
+  consentStore: boolean;
+  consentContact: boolean;
+  consentNotify: boolean;
+}
+
+/** Returns an error message, or null if the registration can go ahead. */
+export function validateRegistration(r: RegistrationInput, day: IsoDate): string | null {
+  const name = r.name.trim();
+  if (name.length === 0 || name.length > 40) return 'Enter a name of 1 to 40 characters. Use a made-up name in this demo.';
+  if (r.area.trim().length === 0) return 'Choose your area.';
+  if (r.lastDonationOn !== '') {
+    const problem = validateLastDonation(r.lastDonationOn, day);
+    if (problem === 'invalid') return 'Enter the date as a real calendar date.';
+    if (problem === 'future') return 'That date is in the future. Enter the day you actually donated.';
+  }
+  if (!r.consentStore) return 'We can only register you if you agree to us keeping these details.';
+  return null;
+}
+
+/** Adds the donor. Without consent to be contacted they are kept on the list but can never be asked. */
+export function registerDonor(s: DemoState, r: RegistrationInput): { state: DemoState; donorId: string } {
+  const error = validateRegistration(r, today(s));
+  if (error) throw new RangeError(error);
+  const donorId = `d${String(s.donors.length + 1).padStart(2, '0')}`;
+  const name = r.name.trim();
+  const donor: DemoDonor = {
+    id: donorId,
+    name: name.endsWith('(fictional)') ? name : `${name} (fictional)`,
+    sex: r.sex,
+    bloodGroup: r.bloodGroup,
+    area: r.area.trim(),
+    state: 'active',
+    consentContact: r.consentContact,
+    consentNotify: r.consentNotify,
+    hasPushSubscription: r.consentNotify,
+    recentContactCount: 0,
+    lastDonationOn: r.lastDonationOn === '' ? null : r.lastDonationOn,
+  };
+  return { state: { ...s, donors: [...s.donors, donor] }, donorId };
 }

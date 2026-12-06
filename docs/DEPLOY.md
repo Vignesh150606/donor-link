@@ -25,7 +25,7 @@ pnpm build
 Preview the exact files that will be uploaded:
 
 ```powershell
-pnpm dlx wrangler@latest dev
+pnpm dlx wrangler@4.171.0 dev
 ```
 
 Open the address it prints. Check `/` and `/demo`, and reload `/demo` (it must still load).
@@ -34,13 +34,13 @@ Press Ctrl+C to stop.
 Sign in (this opens your browser; I never see your password):
 
 ```powershell
-pnpm dlx wrangler@latest login
+pnpm dlx wrangler@4.171.0 login
 ```
 
 Deploy:
 
 ```powershell
-pnpm dlx wrangler@latest deploy
+pnpm dlx wrangler@4.171.0 deploy
 ```
 
 It prints a `https://donorlink.<your-subdomain>.workers.dev` address. That is the public URL.
@@ -60,13 +60,13 @@ every URL, so choose one you are happy to show the judges (not your name or emai
 
 WhatsApp previews need an absolute image URL. Once you know the address:
 
-1. Create a 1200 x 630 PNG and save it as `public/og.png` (no cross or plus shapes; see DESIGN.md).
+1. `public/og.png` (1200 x 630) already exists.
 2. In `index.html` make `og:image` and `og:url` absolute with your address.
 3. `pnpm build`, then deploy again.
 
 ## Rollback
 
-`pnpm dlx wrangler@latest rollback` returns to the previous version. Or redeploy an older git tag.
+`pnpm dlx wrangler@4.171.0 rollback` returns to the previous version. Or redeploy an older git tag.
 
 ## Open items for Phase 3
 

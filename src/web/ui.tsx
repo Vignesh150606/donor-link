@@ -53,7 +53,7 @@ export function GroupChip({ group, strong = false }: { group: BloodGroup; strong
     <span
       aria-label={groupLabel(group)}
       className={`inline-flex min-w-12 items-center justify-center rounded-full px-3 py-1 font-semibold tabular-nums ${
-        strong ? 'bg-crimson text-white' : 'bg-plasma-soft text-charcoal'
+        strong ? 'border-2 border-crimson bg-paper text-crimson' : 'border-2 border-transparent bg-plasma-soft text-charcoal'
       }`}
     >
       {groupText(group)}

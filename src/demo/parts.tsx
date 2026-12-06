@@ -14,10 +14,10 @@ export function statusText(s: DonorStatus): string {
 export function StatusChip({ status }: { status: DonorStatus }) {
   const tone =
     status.kind === 'eligible' || status.kind === 'never_donated'
-      ? 'bg-[#DDEFE5] text-[#145238]'
+      ? 'bg-eligible-bg text-eligible'
       : status.kind === 'cooling_down'
-        ? 'bg-[#F8E7C4] text-[#7A4700]'
-        : 'bg-[#E7E2DC] text-[#4F4945]';
+        ? 'bg-cooling-bg text-cooling'
+        : 'bg-unavailable-bg text-unavailable';
   return <span className={`inline-flex min-h-8 items-center rounded-full px-3 text-sm font-semibold ${tone}`}>{statusText(status)}</span>;
 }
 

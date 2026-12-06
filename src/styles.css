@@ -97,8 +97,10 @@ a { color: inherit; }
 .sec .marker { top: calc(clamp(4.5rem, 10vw, 8rem) + 0.75rem); }
 @media (min-width: 768px) { .sec { padding-left: 4rem; } }
 
+@layer components {
 .h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(2rem, 1.3rem + 3vw, 2.875rem); line-height: 1.12; margin: 0; text-wrap: balance; }
 .h3 { font-family: var(--font-display); font-weight: 400; font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem); line-height: 1.2; margin: 0; }
+}
 .measure { max-width: 62ch; }
 
 .chip { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.25rem 1rem; border-radius: 999px; font-weight: 600; }

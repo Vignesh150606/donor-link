@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { status } from '../src/domain';
 import {
-  PUSH_TEXT, closeRequest, markDonated, markRead, rankFor, respond, sendRequest, setUnavailable, skipDays,
-  today, unread, validateRequest, type RequestInput,
+  PUSH_TEXT, closeRequest, markDonated, markRead, rankFor, registerDonor, respond, sendRequest, setUnavailable, skipDays,
+  today, unread, validateRegistration, validateRequest, type RegistrationInput, type RequestInput,
 } from '../src/demo/engine';
 import { createDemo } from '../src/demo/seed';
 
@@ -153,5 +153,43 @@ describe('push text', () => {
       expect(text).not.toMatch(/positive|negative|hostel|block|fictional/i);
     }
     expect(Object.keys(PUSH_TEXT).sort()).toEqual(['closed', 'eligible', 'request', 'thanks']);
+  });
+});
+
+describe('registration', () => {
+  const reg: RegistrationInput = {
+    name: 'Zoya', bloodGroup: 'B+', sex: 'female', area: 'Hostel A', lastDonationOn: '2026-02-16',
+    consentStore: true, consentContact: true, consentNotify: true,
+  };
+  it('adds a fictional donor who can then be ranked, first because she waited longest', () => {
+    const { state, donorId } = registerDonor(base(), reg);
+    expect(donorId).toBe('d25');
+    expect(state.donors.at(-1)!.name).toBe('Zoya (fictional)');
+    expect(ids(rankFor(state, bPlus, false).ranked)[0]).toBe('d25'); // 300 days since donation
+  });
+  it('keeps a donor without consent to be contacted on the list but never ranks them', () => {
+    const { state } = registerDonor(base(), { ...reg, consentContact: false });
+    expect(ids(rankFor(state, bPlus, false).ranked)).not.toContain('d25');
+    expect(rankFor(state, bPlus, false).blocked).toContainEqual({ id: 'd25', reason: 'no_consent' });
+  });
+  it('a donor who is still in the waiting time is registered but not rankable', () => {
+    const { state } = registerDonor(base(), { ...reg, lastDonationOn: '2026-12-01' });
+    expect(ids(rankFor(state, bPlus, false).notAvailable)).toContain('d25');
+  });
+  it('does not repeat the (fictional) label', () => {
+    expect(registerDonor(base(), { ...reg, name: 'Zoya (fictional)' }).state.donors.at(-1)!.name).toBe('Zoya (fictional)');
+  });
+  it.each([
+    [{ name: '  ' }, 'Enter a name of 1 to 40 characters. Use a made-up name in this demo.'],
+    [{ area: '' }, 'Choose your area.'],
+    [{ lastDonationOn: '2026-12-14' }, 'That date is in the future. Enter the day you actually donated.'],
+    [{ lastDonationOn: '2026-02-30' }, 'Enter the date as a real calendar date.'],
+    [{ consentStore: false }, 'We can only register you if you agree to us keeping these details.'],
+  ])('rejects %j', (patch, message) => {
+    expect(validateRegistration({ ...reg, ...patch }, '2026-12-13')).toBe(message);
+    expect(() => registerDonor(base(), { ...reg, ...patch })).toThrow(RangeError);
+  });
+  it('accepts never donated and unknown group', () => {
+    expect(validateRegistration({ ...reg, lastDonationOn: '', bloodGroup: null }, '2026-12-13')).toBeNull();
   });
 });

@@ -160,10 +160,11 @@ Not on the site: "1 in 3 need blood", "most young Indians have never donated", "
 myths; 15 were written on sourceable topics, but five of the brief's topics are missing. Add them
 when a primary page is read.
 
-### D-20. No share image yet (Low)
+### D-20. Share image needs an absolute URL (Low)
 
-`index.html` points `og:image` at `/og.png`, which does not exist; WhatsApp needs an absolute URL on
-the final domain. Create the 1200x630 image and set the URL at deploy time (Phase 2).
+`public/og.png` (1200x630, name, tagline, thread and drop; no cross or plus shape) now exists. WhatsApp
+needs an absolute URL on the final domain, so `og:image` and `og:url` in `index.html` must be set
+after the first deploy (DEPLOY.md).
 
 ### D-21. Register button leads to an explanation, not a form (Low)
 

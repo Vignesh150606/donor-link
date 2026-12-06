@@ -1,6 +1,6 @@
 # How DonorLink works (plain language)
 
-Your cheat-sheet for explaining every rule and decision. Updated each phase. Updated in Phase 1.
+Your cheat-sheet for explaining every rule and decision. Updated each phase. Updated each phase (now Phase 2).
 
 ## The problem in one paragraph
 
@@ -83,6 +83,10 @@ allowed to be asked, and tracks the answers.
   coordinator presses Send, the server-side-style function `sendRequest` ranks again and drops
   anyone who is not in the fresh list. So a cooling-down donor cannot be sent a request even if a
   screen tried to select them.
+- **Registration.** "New donor registering" is a form with the three separate choices: keep my
+  details (required), let coordinators ask me, and send me notifications. The date is checked: a
+  future or impossible date is refused. Without the second choice the donor stays on the list but is
+  never asked. A made-up name gets "(fictional)" added so the demo can never look real.
 - **What the coordinator sees.** Best match first (exact group, same area, asked least recently,
   longest since last donation), the reason for each position, and a separate greyed list of
   donors in their waiting time. Donors who were asked within 72 hours are left out; a request marked

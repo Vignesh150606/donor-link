@@ -27,4 +27,4 @@ Choices made without asking, so you can overrule them. Newest at the bottom. Pha
 | A-21 | No router library: `src/main.tsx` picks the page from `location.pathname` (`/` or `/demo`), and the demo is a lazy chunk | Two pages; PLAN said React Router but it adds a dependency for no gain yet. Revisit in Phase 3 when `/app` and `/admin` arrive | 2 |
 | A-22 | The demo keeps its state in memory (no localStorage); reloading resets | Simplest; nothing fictional is ever stored on a device | 2 |
 | A-23 | The demo has its own clock ("Skip ahead 30 days") so the "eligible again" notification can be shown | Otherwise that feature could not be demonstrated | 2 |
-| A-24 | Playwright uses the installed Chrome (`channel: chrome`) so no browser download is needed | Fewer moving parts on a student laptop; `PW_CHANNEL=chromium` is the fallback | 2 |
+| A-24 | Playwright uses the installed Chrome (`channel: chrome`) so no browser download is needed | Fewer moving parts on a student laptop; the fallback is `$env:PW_CHANNEL = 'chromium'` after `pnpm exec playwright install chromium` | 2 |

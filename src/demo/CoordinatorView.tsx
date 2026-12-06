@@ -96,7 +96,7 @@ function NewRequest({ s, update }: { s: DemoState; update: Update }) {
       </form>
       {problem && <p role="alert" className="mt-3 font-semibold">{problem}</p>}
 
-      <h3 className="h3" style={{ marginTop: "1.5rem" }}>Who can be asked ({rank.ranked.length})</h3>
+      <h3 className="h3 mt-6">Who can be asked ({rank.ranked.length})</h3>
       <p className="mt-1 text-sm text-charcoal-soft">Best match first: exact group, then same area, then asked least recently, then longest since last donation.</p>
       <div className="mt-2 flex flex-wrap gap-2">
         <button type="button" className="btn btn-quiet" onClick={() => setPicked(new Set(rank.ranked.slice(0, Math.max(form.units * 3, 1)).map((r) => r.id)))}>Select the top {Math.max(form.units * 3, 1)}</button>
@@ -127,7 +127,7 @@ function NewRequest({ s, update }: { s: DemoState; update: Update }) {
 
       {rank.notAvailable.length > 0 && (
         <>
-          <h3 className="h3" style={{ marginTop: "1.5rem" }}>Not available ({rank.notAvailable.length})</h3>
+          <h3 className="h3 mt-6">Not available ({rank.notAvailable.length})</h3>
           <p className="mt-1 text-sm text-charcoal-soft">Compatible, but in their waiting time or away. They cannot be selected and cannot be sent a request.</p>
           <ul className="mt-2 grid gap-2">
             {rank.notAvailable.map((n) => (
