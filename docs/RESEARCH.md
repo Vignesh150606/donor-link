@@ -122,12 +122,21 @@ cron minimum frequency; precedence between `not_found_handling = "single-page-ap
   https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/). The post does not say
   whether a Safari-tab site can subscribe (other sources say it cannot); the install guide treats
   Home Screen as required. Subscriptions that return 404/410 are deleted.
-- **Options:** (a) own tiny implementation of VAPID (RFC 8292) with a payload-less push, using
-  WebCrypto ES256, zero dependencies; (b) `@pushforge/builder` (MIT, README claims zero
-  dependencies and Workers support, 67 stars, payload limit 4 KB; PRIMARY for the README, npm page
-  403, version and release date unknown). **Choice: (a)** because the brief's content-free push
-  rule makes encryption unnecessary. **UNVERIFIED:** that iOS displays payload-less pushes;
-  decided by the Phase 4 device test. If it fails, switch to (b).
+- **The brief needs four push texts** ("Blood request: tap to view", "Request closed", a thank-you,
+  "You're eligible to donate again"), so the push must tell the service worker which one to show.
+  Options:
+  (a) payload-less push with one neutral line for every kind (deviates from the brief; would be
+  logged);
+  (b) payload-less, and the service worker fetches the latest inbox kind from `/api` (a Worker
+  request per push, needs the session cookie, risky on iOS which wants a notification shown
+  promptly, and the no-API-cache test must then cover the service worker's own fetches);
+  (c) an **encrypted payload that carries only a kind code**: no group, place or name, so it stays
+  content-free. Needs RFC 8291 encryption: `@pushforge/builder` (MIT, README claims zero
+  dependencies and Workers support, 67 stars, 4 KB payload limit; PRIMARY for the README only, npm
+  page 403, version and release date unknown) or about 80 lines of our own WebCrypto code (ECDH,
+  HKDF, AES-128-GCM, plus an ES256 VAPID JWT).
+  **Default: (c). Fallback: (a).** **UNVERIFIED**, decided by the Phase 4 device test: iOS
+  delivery, and whether per-push encryption fits the 10 ms CPU limit.
 
 ## 4. DPDP Act 2023 and Rules 2025
 
@@ -164,4 +173,4 @@ cron minimum frequency; precedence between `not_found_handling = "single-page-ap
 1. Primary NBTC text for interval, haemoglobin, weight, deferrals (site unreachable).
 2. Shelf life of red cells and platelets, and the 8-10 minute donation time (no source read).
 3. Wrangler version, D1 batch limit, SPA/`run_worker_first` precedence, CPU cost of WebCrypto.
-4. iOS delivery of payload-less push.
+4. iOS push delivery (with a kind-code payload, and without any payload).

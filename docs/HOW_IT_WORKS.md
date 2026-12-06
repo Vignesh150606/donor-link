@@ -32,8 +32,10 @@ allowed to be asked, and tracks the answers.
 - **Who can receive whose blood.** Recipients need donors from a fixed list (O- can give to
   everyone; AB+ can receive from everyone). The table is in code with a test for every pair. The
   blood bank still does final matching.
-- **Push notifications carry no details.** Only "Blood request: tap to view". A lock screen can be
-  seen by anyone, and group or place could identify a patient. Details appear after you open the app.
+- **Push notifications carry no details.** The lock screen says only things like "Blood request:
+  tap to view". The push itself holds just a code for which of four messages to show (request,
+  closed, thanks, eligible again). A lock screen can be seen by anyone, and group or place could
+  identify a patient. Details appear after you open the app.
 - **Fatigue limits.** At most one request per donor per 72 hours; quiet hours 22:00 to 07:00 IST;
   Critical requests can break these only with an admin's confirmation.
 - **Static first.** The home page and the demo are plain files. Only login, donor records and
@@ -41,7 +43,7 @@ allowed to be asked, and tracks the answers.
   demo keep working and the app shows a "busy" message.
 - **Free tier by design.** For 500 donors the daily limits are about 100 times more than needed. The
   limits that matter are per request (10 ms CPU, 50 outgoing calls, 50 database queries), so sends
-  go in batches of 25.
+  go out in small batches (starting at 10) that the coordinator's phone triggers one after another.
 - **No Red Cross emblem.** Using the red cross, a look-alike, or the words "Red Cross" without
   government approval is restricted by law, so the mark is a drop with linked loops and there is no
   plus sign anywhere.

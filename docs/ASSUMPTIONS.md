@@ -6,8 +6,8 @@ Choices made without asking, so you can overrule them. Newest at the bottom. Pha
 |---|---|---|---|
 | A-01 | One package, no monorepo; folders `src/domain`, `src/web`, `src/worker` | Simplest thing that keeps domain logic shared | 0 |
 | A-02 | Fonts are self-hosted WOFF2 (Young Serif, Atkinson Hyperlegible Next) | Offline, no third-party request, no IP leak | 0 |
-| A-03 | Push notifications carry **no payload**; the service worker shows fixed text | Brief requires content-free pushes; avoids payload encryption | 0 |
-| A-04 | Push chunk size 25 per invocation; daily cron capped at 25 | Free plan: 50 subrequests, 50 D1 queries, 10 ms CPU | 0 |
+| A-03 | Push carries an encrypted payload with **only a kind code** (`request`, `closed`, `thanks`, `eligible`); fallback is payload-less with one neutral line | The brief needs four texts but no content in pushes (DISCREPANCIES D-08) | 0 |
+| A-04 | Push chunk size is a setting, start at 10, ceiling 25; daily cron capped at 25 and runs at 01:30 UTC (07:00 IST) | Free plan: 50 subrequests, 50 D1 queries, 10 ms CPU; encryption cost unmeasured | 0 |
 | A-05 | Eligibility rule = later of calendar months (clamped) and 90/120 days; "prefer not to say" uses 4 months / 120 days | Brief's "unknown uses the longer interval"; stricter-of-two for safety | 0 |
 | A-06 | `donors.next_eligible_on` is a cache; the server recomputes before every send | Never trust a stored date for a safety rule | 0 |
 | A-07 | Session cookie `__Host-dl_session`, opaque random token, only its hash stored, 14-day sliding expiry | Revocable, no JWT in the browser | 0 |

@@ -53,8 +53,8 @@ ranges and "the doctor decides"; the table is in `awareness-sources.md` section 
 invocation. Daily quotas are about 100x what 500 donors need (PLAN section 4).
 **Impact.** A naive "send to 40 donors" loop, or a handler with many small queries, fails on the
 free plan even though the daily budget is fine.
-**Recommendation.** `db.batch()` everywhere, push chunks of 25, cron capped at 25, browser-driven
-idempotent send calls. Measure real CPU on the first deploy (WebCrypto cost UNVERIFIED).
+**Recommendation.** `db.batch()` everywhere, small push chunks (start at 10, ceiling 25), cron capped at
+25, browser-driven idempotent send calls. Measure real CPU on the first deploy (WebCrypto cost UNVERIFIED).
 
 ## D-07. When the free quota runs out, `/api/*` returns 429 and the kill switch cannot help (Medium)
 
@@ -65,13 +65,19 @@ back to static assets.
 "busy" banner linking to `/demo`. Keep the env-var fallback of the flag editable from the
 dashboard. Static pages and `/demo` are unaffected by design.
 
-## D-08. Push without payload (Medium, proposed simplification)
+## D-08. Content-free push still has to say which of four things happened (Medium, trade-off)
 
-**Evidence.** The brief already requires "Blood request: tap to view" with nothing else. Encryption
-(RFC 8291) is only needed to carry a payload.
-**Impact.** Dropping it removes the one hard crypto dependency from the Worker.
-**Risk.** Whether iOS displays payload-less pushes is UNVERIFIED. The Phase 4 device test decides;
-fallback is PushForge. iOS push will not be claimed until you confirm the test.
+**Evidence.** The brief names four push texts: "Blood request: tap to view", "Request closed", a
+thank-you after "Mark donated", and "You're eligible to donate again". A payload-less push cannot
+tell the service worker which to show. My first idea (no payload) quietly dropped three of them.
+**Options.** (a) no payload, one neutral line for all four (deviates from the brief); (b) no
+payload, service worker fetches the kind from `/api` (a Worker request per push, needs the cookie,
+risky on iOS, and the "never cache /api" test must cover service-worker fetches); (c) encrypted
+payload holding only a kind code, still content-free, but needs RFC 8291 encryption (PushForge or
+about 80 lines of WebCrypto) and may cost CPU under the 10 ms limit.
+**Default.** (c), with (a) as the fallback and chunk size a setting (start at 10). Phase 4's
+real-device test and a CPU measurement decide. iOS push will not be claimed until you confirm the
+test.
 
 ## D-09. Emblem law also covers look-alikes and the words "Red Cross" (High)
 

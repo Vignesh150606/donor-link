@@ -37,12 +37,13 @@ docs/  tests/  e2e/
 |---|---|---|
 | Home page is static; prerender only if it is simple | WhatsApp previews need only static meta tags in `index.html`, so a plain SPA already shares well. Prerendering only improves first paint and SEO. | Try a small Vite SSR build script in Phase 1; if it costs more than half a day, ship the SPA with a hand-written hero shell. |
 | Worker runs for `/api/*` only (`assets.run_worker_first = ["/api/*"]`) | Static requests are free and unlimited and never touch the Worker quota. | When the daily Worker quota runs out, `/api/*` returns 429 and static still serves. The client maps 429/5xx/1027 to a "busy" banner linking to `/demo`. Precedence with SPA fallback is **UNVERIFIED**: test in Phase 2. |
-| **Push has no payload** | The brief already forbids content in pushes. A payload-less push skips RFC 8291 encryption: we only sign one VAPID JWT (ES256) per push-service origin per invocation. Tiny own code, zero dependencies. The service worker shows the fixed text "Blood request: tap to view". | **UNVERIFIED**: whether iOS shows payload-less pushes (Phase 4 device test decides). Fallback: PushForge (MIT, zero-dependency, Workers example; npm page unreadable, 67 stars). |
-| Fan-out in chunks of 25 | Free plan: 50 external subrequests and 50 D1 queries per invocation, 10 ms CPU. 25 pushes + one `db.batch()` fits with headroom. | The browser calls `/send` repeatedly (idempotent via `sent_at`). Whether WebCrypto time counts toward 10 ms is **UNVERIFIED**: measure on first deploy. |
+| **Push carries only a kind code** | The brief needs four different texts ("Blood request: tap to view", "Request closed", a thank-you, "You're eligible to donate again"), so a payload-less push cannot tell the service worker which to show. Default: an **encrypted payload holding only a kind code** (`request`, `closed`, `thanks`, `eligible`). No group, place or name, so it stays content-free. Needs RFC 8291 encryption (PushForge, or about 80 lines of our own WebCrypto). Fallback: payload-less push, one neutral line for every kind (a logged deviation). Options compared in RESEARCH 3. | **UNVERIFIED**, decided in Phase 4: iOS delivery, and whether encryption fits the 10 ms CPU limit. |
+| Fan-out in small chunks (a setting: start at 10, ceiling 25) | Free plan: 50 external subrequests, 50 D1 queries, 10 ms CPU per invocation. Encrypting each push (ECDH, HKDF, AES-GCM) may cost about a millisecond of CPU, so 25 per call could exceed 10 ms. | The browser calls `/send` repeatedly (idempotent via `sent_at`). WebCrypto CPU cost is **UNVERIFIED**: measure on first deploy, then raise the chunk size. |
 | Eligible date = later of (calendar months with month-end clamp, day count 90/120) | NBTC wording is "3 months (90 days)" and "4 months (120 days)". Calendar months alone can be 89 days. See DISCREPANCIES D-01 and QUESTIONS Q1. | Exact dates in RESEARCH.md become test cases. |
 | Stored `next_eligible_on` is a cache only | Needed for indexing and sorting. The server recomputes with the pure function before every send. | Recomputed on any interval-setting change. |
 | Admin = email in `ADMIN_EMAILS`, rechecked per request | No role table to get out of sync. | Tested: removing an email removes access on the next request. |
 | Kill switch `LIVE_MODE` | Row in `settings` (read with a 30 s in-isolate cache) plus an env-var fallback editable in the dashboard. | If the Worker itself is over quota the flag cannot be read, so the client-side degrade path is the real safety net. |
+| One daily Cron at 01:30 UTC (07:00 IST) | Releases sends queued during quiet hours and sends "eligible again" reminders, sharing one cap of 25 per run. | Without cron the fallback is "flag, not queue": a quiet-hours request is flagged for the admin to send after 07:00. |
 
 ## 3. Data model (small; all tables carry `org_id` default 1)
 
@@ -60,9 +61,8 @@ docs/  tests/  e2e/
 | `settings` | org_id, key, value | PK (org_id, key) |
 | `group_counts` | org_id, blood_group, total | PK; incremental counter (scale seam) |
 
-Rules: keyset pagination (30 rows); lazy bounded cleanup of old closed requests, expired sessions
-and dead subscriptions on ordinary requests; "Delete my data" hard-deletes the donor row and
-subscriptions, and the audit log keeps only "deleted donor" in place of the identity.
+Rules: keyset pagination (30 rows); lazy bounded cleanup of old requests, sessions and dead
+subscriptions; "Delete my data" hard-deletes the donor and the audit log keeps "deleted donor".
 
 ## 4. Free-tier budget (500 donors, 10 requests/month, 40 notifications each)
 
@@ -78,14 +78,14 @@ subscriptions, and the audit log keeps only "deleted donor" in place of the iden
 
 The daily quotas are about 100x more than needed. **The per-invocation limits shape the design**:
 10 ms CPU (including cron), 50 external subrequests, 50 D1 queries. So: every handler uses at most a
-handful of queries via `db.batch()` (one batch counts as one query); push fan-out is 25 per call;
-the daily reminder cron sends at most 25 per run.
+handful of queries via `db.batch()` (one batch counts as one query); push fan-out is a small
+chunk per call (start at 10, ceiling 25); the daily cron sends at most 25 per run.
 
 ## 5. Scale path (documented in Phase 5 as docs/SCALING.md; nothing built now)
 
 | Piece | v1 | Breaks first at | Change |
 |---|---|---|---|
-| Push fan-out | browser-driven chunks of 25 | about 1,000 recipients (40 calls, admin must keep the tab open) | queue + consumers, idempotent sends, retries |
+| Push fan-out | browser-driven chunks of 10 to 25 | about 1,000 recipients (40 to 100 calls, admin must keep the tab open) | queue + consumers, idempotent sends, retries |
 | D1 writes/reads | one free D1 database | about 100x (camp days, imports) | paid plan, or another SQL database behind the repository interface |
 | Worker requests | 100k/day | about 100x | paid plan (flat monthly fee, price to verify), caching of admin reads |
 | Admin queries | indexed, keyset-paged | 10x donors with unindexed search | search index, cached counters (`group_counts` seam) |
@@ -104,9 +104,8 @@ the daily reminder cron sends at most 25 per run.
 
 ## 7. Quality gates
 
-- Vitest for the engine, visibility, consent, caps and the content check. Playwright for the demo
-  story and the PWA cache test. Worker/D1 integration tests (concurrent responses, send races,
-  blocked or deleted users) in Phase 3.
+- Tests follow the brief: Vitest (engine, visibility, consent, caps, content), Playwright (demo
+  story, PWA cache), Worker/D1 integration (Phase 3).
 - **Content test fails the build** when any awareness item lacks a source URL, a `lastVerified`
   date, **or has status other than `primary` or `derived`**. A link that exists but was never read
   does not pass. (Items we can only support from a secondary summary need an explicit

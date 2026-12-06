@@ -42,8 +42,9 @@ simple version. Do not over-engineer.
 - **No medical decisions** beyond the donation interval. "The blood bank doctor decides."
 - **Cooling-down, unavailable, blocked, deleted, no-consent and unconfirmed-import donors are never
   contacted.** Enforced on the server. No admin override.
-- **Push payloads are content-free.** Never put blood group, place, names or patient details in a
-  push, an Open Graph tag, a URL or a log line.
+- **Push payloads are content-free.** At most a kind code (`request`, `closed`, `thanks`,
+  `eligible`). Never put blood group, place, names or patient details in a push, an Open Graph tag,
+  a URL or a log line.
 - **No patient identity anywhere.** No real photos of patients or donors. No needles or gore.
 - **Never show an unsourced number.** Awareness facts live in `src/content/awareness.ts` with a
   source; the build fails if one is missing or unverified.

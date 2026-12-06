@@ -116,6 +116,26 @@ mobile 375                                  desktop 1280
 - Admin: dense, one-handed. Primary actions sit in a bottom action bar; filters in a sheet;
   rows 56 px with chips; tabular numerals; no decoration.
 
+## Home page outline (12 sections)
+
+All static, no API calls. Sources render from `src/content/awareness.ts`. The thread runs through
+every row. Sections are anchors in the sticky header.
+
+| # | Section | Layout | Illustration | Interaction or motion |
+|---|---|---|---|---|
+| 1 | Hero | Left headline, text column 64ch, illustration right (below on mobile) | Two hands passing a drop | Need-clock counter ("units needed since you opened this page"); the thread starts here |
+| 2 | Why it matters | Three or four stats as plain figures with a visible source line each, not boxed cards | None; one small plasma ripple | Counters count up once; footnote shows the arithmetic |
+| 3 | Blood 101 | Four components as a horizontal strip (stacked on mobile), then ABO/Rh paragraphs | Red cell, white cell, platelet, plasma ripple | Tap a component for one line of detail (accessible disclosure) |
+| 4 | Blood group explorer | Eight large group buttons; result list below | Thread forks into "can give to / can receive from" | Choosing a group redraws the fork; result is also plain text for screen readers |
+| 5 | "Can I donate?" self-check | Saline panel: checklist left, date calculator right | None | Date + sex gives the next eligible date; nothing stored or sent |
+| 6 | Donation day | Vertical timeline on the thread (a real sequence, numbered) | One small icon per stop (no needles) | Each stop reveals as the thread reaches it |
+| 7 | Myths vs facts | Full-width statements in the display face, two columns on desktop, segmented filter | None | Tap turns the card to the fact, source and "Share on WhatsApp" |
+| 8 | After you donate | Short checklist beside a "if you feel dizzy" panel | Glass of water, snack, chair | None |
+| 9 | Who your blood helps | Five short, dignified paragraphs, no names or faces | Abstract shapes only | None |
+| 10 | How DonorLink works on campus | Three steps (a real sequence) with the privacy promise beside them | Campus gate, phone with notification dot | Link to the demo |
+| 11 | FAQ | Accordion, 10 or more questions | None | Native disclosure; height animates only on open |
+| 12 | Final CTA and footer | Charcoal footer: Register, Try the demo, sources list with "last verified" dates, disclaimer, privacy, terms, review note | Mark only | The thread ends as the link in the mark |
+
 ## Emblem and legal guardrails (hard rules)
 
 Geneva Conventions Act 1960 s.12 also bans look-alikes (see RESEARCH.md section 5). So:
