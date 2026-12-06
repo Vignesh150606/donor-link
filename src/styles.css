@@ -91,7 +91,7 @@ a { color: inherit; }
 
 /* The thread: the one memorable motion. Progress (--p, 0 to 1) is set from scroll in Thread.tsx. */
 .thread-track { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--color-charcoal) 16%, transparent); }
-.thread-fill { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--color-ink); transform-origin: top; transform: scaleY(var(--p, 0)); will-change: transform; }
+.thread-fill { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--color-blood); transform-origin: top; transform: scaleY(var(--p, 0)); will-change: transform; }
 .thread-drop { position: absolute; left: -2px; width: 16px; height: 20px; transform: translateY(-50%); z-index: 2; pointer-events: none; }
 .marker { position: absolute; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-paper); border: 2px solid var(--color-ink); z-index: 1; }
 
