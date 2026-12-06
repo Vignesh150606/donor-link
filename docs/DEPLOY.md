@@ -123,3 +123,22 @@ pnpm dlx wrangler@4.171.0 secret put VAPID_PRIVATE_KEY
 Without both secrets nothing breaks: the page says alerts are not set up and requests go to the inbox only.
 Then follow `docs/DEVICE_TEST.md` on a real Android phone and iPhone before claiming anything about push.
 
+## Go live: the steps that switch the student app on
+
+Everything below the sign-in is built and tested. Three values and one switch are missing.
+
+1. **Google OAuth client ID** (only you can make it; free, no card). Google Cloud console, create a project, then APIs and Services, Credentials, Create credentials, OAuth client ID, type "Web application". Under Authorised JavaScript origins add your deployed address (the `https://donorlink.<your-subdomain>.workers.dev` that `wrangler deploy` prints) and, if you want to test locally, `http://localhost:8787`. No redirect URI is needed. If asked to configure the consent screen, choose "Internal" if your college uses Google Workspace, otherwise "External" and add your own account as a test user.
+2. **Secrets** (type each value when asked; they are never committed):
+
+```powershell
+pnpm dlx wrangler@4.171.0 secret put GOOGLE_CLIENT_ID
+pnpm dlx wrangler@4.171.0 secret put ALLOWED_EMAIL_DOMAINS
+pnpm dlx wrangler@4.171.0 secret put ADMIN_EMAILS
+```
+
+   `ALLOWED_EMAIL_DOMAINS` is the college domain (comma-separated for several). `ADMIN_EMAILS` is the coordinator's college email; it gets the Coordinator page, and anyone else on the list too. Removing an email removes access on the next click.
+3. **Switch on:** in `wrangler.jsonc` change `LIVE_MODE` to `"on"`, and in `src/config/routes.ts` change `register` from `'#how'` to `'/app'` (A-29), then `pnpm build` and `pnpm dlx wrangler@4.171.0 deploy`.
+4. **Check:** open `/app` on a laptop and a phone, sign in with a college account, register with a fictional number. Open `/admin` as the coordinator and look at the donor list. Then follow `docs/DEVICE_TEST.md`.
+
+There are no users until students register: the coordinator page will show zero donors, and "New request" will say nobody can be asked. That is correct. Use the demo (`/demo`) to show a full story with fictional people.
+

@@ -27,7 +27,7 @@ export function AdminApp() {
   if (!me.data.isAdmin) return <Shell title="Coordinator"><section className={panel}><h1 className="h3">Coordinators only</h1><p className="mt-2">This page is for coordinators. <a href="/app">Go to your donor page</a>.</p></section></Shell>;
   return (
     <Shell title="Coordinator" nav={
-      <nav aria-label="Coordinator sections" className="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-4 pb-2 sm:px-5">
+      <nav aria-label="Coordinator sections" className="mx-auto flex max-w-6xl flex-wrap gap-1 px-4 pb-2 sm:px-5">
         {TABS.map(([k, l]) => <button key={k} type="button" aria-current={tab === k ? 'page' : undefined} className={`btn whitespace-nowrap ${tab === k ? 'btn-primary' : 'btn-quiet'}`} onClick={() => setTab(k)}>{l}</button>)}
       </nav>}>
       {tab === 'home' && <Dashboard />}

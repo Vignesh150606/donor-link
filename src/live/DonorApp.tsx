@@ -72,7 +72,8 @@ function Register({ me, onDone }: { me: Me; onDone: () => void }) {
     <label className="flex items-start gap-3"><input type="checkbox" checked={f[k]} onChange={(e) => set(k, e.target.checked)} /><span>{text}</span></label>
   );
   return (
-    <section aria-labelledby="reg" className={`${panel} max-w-2xl`}>
+    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,40rem)_minmax(0,1fr)]">
+    <section aria-labelledby="reg" className={panel}>
       <h1 id="reg" className="h3">Register as a donor</h1>
       <form className="mt-4 grid gap-4" onSubmit={submit} noValidate>
         <Field label="Name"><input type="text" className="mt-1 w-full" maxLength={60} value={f.name} onChange={(e) => set('name', e.target.value)} /></Field>
@@ -111,6 +112,17 @@ function Register({ me, onDone }: { me: Me; onDone: () => void }) {
         <div><button type="submit" className="btn btn-primary" disabled={saving}>Register</button></div>
       </form>
     </section>
+    <aside aria-labelledby="after" className="measure">
+      <h2 id="after" className="h3">What happens after you register</h2>
+      <ul className="mt-3 grid list-disc gap-2 pl-5">
+        <li>Only coordinators can see your name, phone number and blood group. Other students cannot.</li>
+        <li>You are asked only when your blood group is needed and you are able to donate. Normally at most once every 3 days.</li>
+        <li>After you donate you are not asked again until your waiting time is over.</li>
+        <li>You can pause requests, turn off notifications, or delete everything we hold about you at any time.</li>
+        <li>The blood bank’s doctor, not this site, decides whether you can donate.</li>
+      </ul>
+    </aside>
+    </div>
   );
 }
 
