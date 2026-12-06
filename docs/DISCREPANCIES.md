@@ -199,7 +199,7 @@ use a fixed list of areas.
 Seed dates are offsets from today, so the story reads the same every day. Unit tests fix the clock
 to 13 Dec 2026 instead of relying on the real date.
 
-## Added in Phase 3 (in progress)
+## Added in Phase 3
 
 ### D-26. D-14 resolved: `/api/*` reaches the Worker (Low)
 

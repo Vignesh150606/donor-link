@@ -73,3 +73,32 @@ WhatsApp previews need an absolute image URL. Once you know the address:
 - With a Worker and `run_worker_first = ["/api/*"]`, does `/api/typo` return the Worker's 404 or
   the SPA `index.html`? (DISCREPANCIES D-14.) Cannot be tested until there is a Worker.
 - Free-plan limits are in RESEARCH.md (read 2026-12-06). Re-read them before relying on them.
+
+## Phase 3: database, secrets and the live app
+
+Not yet run on Cloudflare. Local steps were run (2026-12-06).
+
+```powershell
+pnpm build
+pnpm dlx wrangler@4.171.0 d1 migrations apply donorlink --local
+```
+
+Local run with fake values: copy `.dev.vars.example` to `.dev.vars`, then `pnpm dlx wrangler@4.171.0 dev`. Real Google sign-in needs your own OAuth client ID (Google Cloud console, "Web application", add `http://localhost:8787` and your deployed address as authorised JavaScript origins).
+
+On Cloudflare:
+
+```powershell
+pnpm dlx wrangler@4.171.0 d1 create donorlink
+```
+
+Put the printed `database_id` into `wrangler.jsonc`, then:
+
+```powershell
+pnpm dlx wrangler@4.171.0 d1 migrations apply donorlink --remote
+pnpm dlx wrangler@4.171.0 secret put GOOGLE_CLIENT_ID
+pnpm dlx wrangler@4.171.0 secret put ALLOWED_EMAIL_DOMAINS
+pnpm dlx wrangler@4.171.0 secret put ADMIN_EMAILS
+pnpm dlx wrangler@4.171.0 deploy
+```
+
+Each `secret put` asks you to type the value. Never commit them.

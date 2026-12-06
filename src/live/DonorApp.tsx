@@ -138,7 +138,7 @@ function Dashboard({ me, refresh }: { me: Me; refresh: () => void }) {
         {!d.bloodGroup && <p className="mt-3 measure">You will not be asked for requests until you add your blood group.</p>}
         <p className="mt-3 text-sm">Last donation: {d.verifiedLastOn ? `${formatDate(d.verifiedLastOn)} (confirmed by a coordinator)` : d.lastDonationOn ? `${formatDate(d.lastDonationOn)} (you told us; not confirmed yet)` : 'none recorded'}.</p>
 
-        <h2 className="h3" style={{ marginTop: '1.5rem' }}>Your choices</h2>
+        <h2 className="h3 mt-6">Your choices</h2>
         <div className="mt-2 grid gap-2">
           <label className="flex items-start gap-3"><input type="checkbox" checked={d.consents.contact} onChange={(e) => act(() => api('POST', '/api/donor/consents', { contact: e.target.checked }))} /><span>Coordinators may contact me for blood requests</span></label>
           <label className="flex items-start gap-3"><input type="checkbox" checked={d.consents.notify} onChange={(e) => act(() => api('POST', '/api/donor/consents', { notify: e.target.checked }))} /><span>Send me notifications</span></label>

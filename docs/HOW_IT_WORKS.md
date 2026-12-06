@@ -101,6 +101,20 @@ allowed to be asked, and tracks the answers.
   skipped, dates). `pnpm test:e2e` drives the whole story in a real browser.
 - **Honest limit.** The notifications are drawn by the page, not real pushes (DISCREPANCIES D-23).
 
+## Phase 3: the live app (`/app`, `/admin`, `/api/*`)
+
+- **Sign-in.** Google gives the browser a signed token. The Worker checks the signature, who it is for (our client ID), expiry, a one-time nonce we issued, that the email is verified and from the college domain. Then it makes its own random session key, stores only its hash, and puts the key in a cookie the page's scripts cannot read.
+- **Every request is rechecked.** The user row and the admin list are read each time, so blocking a user or removing an admin email works on the very next click.
+- **Writes need a custom header** and the same origin, so another website cannot make your browser change data.
+- **Who sees what.** A donor can read only their own record and the requests sent to them. Phone numbers are visible to coordinators only. The export has no phone numbers and every cell that starts with `=`, `+`, `-` or `@` gets a quote in front so spreadsheets do not run it.
+- **Server-side rules.** When a request is sent, the server ranks again and sends only to people in that fresh list. Cooling-down, unavailable, blocked, no-consent, unconfirmed-import and unknown-group donors are never sent to, whatever the screen says. One donor is asked at most once per 72 hours unless the request is Critical and a coordinator confirms. Quiet hours (22:00 to 07:00 IST) block non-critical sends.
+- **Fatigue and size limits.** At most 10 donors per send (setting, ceiling 25), and 30 sends per coordinator per hour.
+- **Donations.** A coordinator's record is "verified". The waiting time uses the latest of the verified and self-reported dates, so a wrong older date never makes someone eligible sooner. Camp mode records up to 80 donors for one date at once, and the same donor and date cannot be recorded twice.
+- **Import.** CSV rows are checked one by one, with errors per line and duplicate phone detection. Imported people are "awaiting confirmation": they cannot be asked until they sign in and agree.
+- **Delete my data** removes the donor, their answers, notifications and donations, and the account. The audit log keeps only a number.
+- **Switch-off.** A coordinator can turn the live app off in Settings. Everyone then sees the busy page with a link to the demo; the awareness site and demo are unaffected.
+- **Honest limits.** Google sign-in has not been tried with a real client ID. There is no push yet, only the inbox.
+
 ## Things I would say honestly in the interview
 
 - The medical numbers come from a secondary summary of the NBTC guideline because the NBTC site

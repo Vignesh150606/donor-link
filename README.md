@@ -6,8 +6,7 @@ A campus blood-donor network: an awareness website, a donor registry with an eli
 and an emergency-request system for coordinators. Installable as a PWA. Built for the SSN Youth Red
 Cross Monthly Theme-Based Challenge, December 2026.
 
-**Status: Phase 2 done** (awareness home page, shared eligibility logic, practice demo at `/demo`, tests).
-The live app (Phase 3) and push notifications (Phase 4) are not built yet. Plan: [docs/PLAN.md](docs/PLAN.md).
+**Status: Phase 3 built** (awareness home page, practice demo at `/demo`, live app at `/app` and `/admin` with a Worker API and D1 database). Real Google sign-in is untested and push notifications (Phase 4) are not built yet. Plan: [docs/PLAN.md](docs/PLAN.md).
 
 This is a student prototype. It gives general guidance only. The blood bank's doctor decides who
 can donate. The public demo will use fictional data.
@@ -41,6 +40,9 @@ pnpm preview     # serve dist/ at http://localhost:4173
 | `src/content/awareness.ts` | Every fact on the site with its source (tested) |
 | `src/config/brand.ts` | Name, tagline, colours (the only place) |
 | `src/web` | The React home page |
+| `src/worker` | The API (Cloudflare Worker, D1): auth, donors, requests, admin |
+| `src/live` | Screens for `/app` (donors) and `/admin` (coordinators) |
+| `migrations` | Versioned D1 schema |
 | `src/demo` | The practice demo (fictional data, no network) |
 | `e2e` | Playwright story |
 | `docs` | Plan, research, design, assumptions, discrepancies, review list, [DEPLOY.md](docs/DEPLOY.md) |

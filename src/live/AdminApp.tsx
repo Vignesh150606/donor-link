@@ -216,7 +216,7 @@ function NewRequest({ onSent }: { onSent: () => void }) {
 
       {pre && <>
         {pre.quietHours && <p className="mt-3 font-semibold">It is quiet hours. Routine and urgent requests cannot be sent until the morning.</p>}
-        <h2 className="h3" style={{ marginTop: '1.5rem' }}>Who can be asked ({pre.ranked.length})</h2>
+        <h2 className="h3 mt-6">Who can be asked ({pre.ranked.length})</h2>
         <p className="mt-1 text-sm text-charcoal-soft">Best match first. You can send to at most {pre.sendChunk} donors at a time; send the next group from the request page.</p>
         <ol className="mt-2 grid gap-2">
           {pre.ranked.map((d) => (
@@ -233,7 +233,7 @@ function NewRequest({ onSent }: { onSent: () => void }) {
         </ol>
         {pre.leftOutByContactCap > 0 && <p className="mt-2 text-sm">{pre.leftOutByContactCap} compatible donor(s) were asked in the last 72 hours and are left out.</p>}
         {pre.notAvailable.length > 0 && <>
-          <h2 className="h3" style={{ marginTop: '1.5rem' }}>Not available ({pre.notAvailable.length})</h2>
+          <h2 className="h3 mt-6">Not available ({pre.notAvailable.length})</h2>
           <p className="mt-1 text-sm text-charcoal-soft">Compatible, but in their waiting time or away. They cannot be selected.</p>
           <ul className="mt-2 grid gap-2">{pre.notAvailable.map((d) => <li key={d.id} className="flex flex-wrap items-center gap-2 rounded-[12px] border border-charcoal/20 p-3 text-charcoal-soft"><span>{d.name}</span>{d.bloodGroup && <GroupChip group={d.bloodGroup} />}<StatusChip status={d.status} /></li>)}</ul>
         </>}
