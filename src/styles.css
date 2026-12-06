@@ -19,9 +19,11 @@
   --color-paper-deep: var(--dl-paper-deep);
   --color-charcoal: var(--dl-charcoal);
   --color-charcoal-soft: var(--dl-charcoal-soft);
-  --color-crimson: var(--dl-crimson);
-  --color-crimson-deep: var(--dl-crimson-deep);
-  --color-crimson-light: var(--dl-crimson-light);
+  --color-ink: var(--dl-ink);
+  --color-ink-deep: var(--dl-ink-deep);
+  --color-ink-light: var(--dl-ink-light);
+  --color-blood: var(--dl-blood);
+  --color-blood-deep: var(--dl-blood-deep);
   --color-plasma: var(--dl-plasma);
   --color-plasma-soft: var(--dl-plasma-soft);
   --color-saline: var(--dl-saline);
@@ -70,8 +72,8 @@ body {
 .skip-link:focus { top: 0.75rem; }
 
 a { color: inherit; }
-.prose-link { color: var(--color-crimson); text-decoration: underline; text-underline-offset: 3px; }
-.prose-link:hover { color: var(--color-crimson-deep); }
+.prose-link { color: var(--color-ink); text-decoration: underline; text-underline-offset: 3px; }
+.prose-link:hover { color: var(--color-ink-deep); }
 
 /* Buttons: 44px minimum target. */
 .btn {
@@ -80,8 +82,8 @@ a { color: inherit; }
   font-weight: 600; text-decoration: none; cursor: pointer; border: 2px solid transparent;
   font-size: 1rem; line-height: 1.25; text-align: center;
 }
-.btn-primary { background: var(--color-crimson); color: #fff; }
-.btn-primary:hover { background: var(--color-crimson-deep); }
+.btn-primary { background: var(--color-ink); color: #fff; }
+.btn-primary:hover { background: var(--color-ink-deep); }
 .btn-quiet { border-color: var(--color-charcoal); color: var(--color-charcoal); background: transparent; }
 .btn-quiet:hover { background: var(--color-paper-deep); }
 .on-dark .btn-quiet { border-color: var(--color-paper); color: var(--color-paper); }
@@ -89,9 +91,9 @@ a { color: inherit; }
 
 /* The thread: the one memorable motion. Progress (--p, 0 to 1) is set from scroll in Thread.tsx. */
 .thread-track { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: color-mix(in srgb, var(--color-charcoal) 16%, transparent); }
-.thread-fill { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--color-crimson); transform-origin: top; transform: scaleY(var(--p, 0)); will-change: transform; }
+.thread-fill { position: absolute; left: 5px; top: 0; bottom: 0; width: 2px; background: var(--color-ink); transform-origin: top; transform: scaleY(var(--p, 0)); will-change: transform; }
 .thread-drop { position: absolute; left: -2px; width: 16px; height: 20px; transform: translateY(-50%); z-index: 2; pointer-events: none; }
-.marker { position: absolute; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-paper); border: 2px solid var(--color-crimson); z-index: 1; }
+.marker { position: absolute; left: 0; width: 12px; height: 12px; border-radius: 50%; background: var(--color-paper); border: 2px solid var(--color-ink); z-index: 1; }
 
 .sec { position: relative; padding-left: 2.5rem; padding-top: clamp(4.5rem, 10vw, 8rem); }
 .sec .marker { top: calc(clamp(4.5rem, 10vw, 8rem) + 0.75rem); }
@@ -122,4 +124,4 @@ input[type="date"], input[type="text"], input[type="number"], input:not([type]),
   border: 2px solid var(--color-charcoal); background: var(--color-paper); color: var(--color-charcoal);
   font: inherit; font-size: 1rem;
 }
-input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; accent-color: var(--color-crimson); flex: none; }
+input[type="checkbox"], input[type="radio"] { width: 1.5rem; height: 1.5rem; accent-color: var(--color-ink); flex: none; }

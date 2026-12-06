@@ -4,7 +4,7 @@ const DROP = 'M16 3.5C16 3.5 7 14 7 20a9 9 0 0 0 18 0C25 14 16 3.5 16 3.5z';
 export function Mark({ size = 32 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
-      <path d={DROP} fill="var(--color-crimson)" />
+      <path d={DROP} fill="var(--color-blood)" />
       <rect x="10.2" y="17.2" width="7.6" height="4.6" rx="2.3" fill="none" stroke="var(--color-paper)" strokeWidth="1.6" />
       <rect x="14.2" y="17.2" width="7.6" height="4.6" rx="2.3" fill="none" stroke="var(--color-paper)" strokeWidth="1.6" />
     </svg>
@@ -14,7 +14,7 @@ export function Mark({ size = 32 }: { size?: number }) {
 export function DropShape({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true" focusable="false">
-      <path d={DROP} fill="var(--color-crimson)" />
+      <path d={DROP} fill="var(--color-blood)" />
     </svg>
   );
 }
@@ -25,7 +25,7 @@ export function HandsDrop() {
     <svg viewBox="0 0 360 300" className="h-auto w-full" aria-hidden="true" focusable="false">
       <path d="M40 150c0-70 60-120 140-120s140 50 140 120-60 130-140 130S40 220 40 150z" fill="var(--color-saline)" />
       <g className="paper-cut">
-        <path d="M180 62c0 0-50 62-50 98a50 50 0 0 0 100 0c0-36-50-98-50-98z" fill="var(--color-crimson)" />
+        <path d="M180 62c0 0-50 62-50 98a50 50 0 0 0 100 0c0-36-50-98-50-98z" fill="var(--color-blood)" />
         <path d="M156 134c8-12 18-24 26-34" stroke="var(--color-paper)" strokeOpacity=".55" strokeWidth="6" strokeLinecap="round" fill="none" />
       </g>
       <g className="paper-cut">
@@ -33,7 +33,7 @@ export function HandsDrop() {
         <path d="M118 216c20-4 44-8 62-2 8 3 8 14 0 16-18 4-44 6-62 4z" fill="var(--color-paper-deep)" />
       </g>
       <g className="paper-cut">
-        <path d="M348 236c0-26-20-38-52-38-34 0-64 14-92 22l8 36c30 4 62 6 96 2 26-3 40-8 40-22z" fill="var(--color-crimson-deep)" />
+        <path d="M348 236c0-26-20-38-52-38-34 0-64 14-92 22l8 36c30 4 62 6 96 2 26-3 40-8 40-22z" fill="var(--color-ink-deep)" />
         <path d="M242 216c-20-4-44-8-62-2-8 3-8 14 0 16 18 4 44 6 62 4z" fill="var(--color-plasma)" />
       </g>
     </svg>
@@ -43,8 +43,8 @@ export function HandsDrop() {
 export function RedCell({ size = 56 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false" className="paper-cut">
-      <circle cx="32" cy="32" r="28" fill="var(--color-crimson)" />
-      <ellipse cx="32" cy="32" rx="12" ry="8" fill="var(--color-crimson-deep)" />
+      <circle cx="32" cy="32" r="28" fill="var(--color-blood)" />
+      <ellipse cx="32" cy="32" rx="12" ry="8" fill="var(--color-blood-deep)" />
     </svg>
   );
 }
@@ -93,7 +93,7 @@ export function PhoneNote() {
         <rect x="10" y="6" width="60" height="98" rx="12" fill="var(--color-charcoal)" />
         <rect x="17" y="18" width="46" height="70" rx="5" fill="var(--color-paper)" />
         <rect x="21" y="26" width="38" height="14" rx="4" fill="var(--color-plasma-soft)" />
-        <circle cx="60" cy="14" r="8" fill="var(--color-crimson)" />
+        <circle cx="60" cy="14" r="8" fill="var(--color-blood)" />
       </g>
     </svg>
   );

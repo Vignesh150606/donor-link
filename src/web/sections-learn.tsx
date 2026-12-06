@@ -18,7 +18,7 @@ function UnitsClock() {
   if (reduced) return <p className="mt-6 text-charcoal-soft">About one unit of blood is needed every two seconds.</p>;
   return (
     <p className="mt-6 flex items-baseline gap-3 text-charcoal-soft">
-      <span aria-hidden="true" className="font-display text-4xl tabular-nums text-crimson">{units}</span>
+      <span aria-hidden="true" className="font-display text-4xl tabular-nums text-ink">{units}</span>
       <span>
         <span className="sr-only-text">About one unit of blood is needed every two seconds. </span>
         units of blood needed in India since you opened this page (an estimate)
@@ -85,7 +85,7 @@ export function Why() {
           const item = stats.find((s) => s.id === fig.id)!;
           return (
             <li key={fig.id}>
-              <p className="font-display text-[clamp(2.75rem,2rem+3vw,4rem)] leading-none text-crimson">
+              <p className="font-display text-[clamp(2.75rem,2rem+3vw,4rem)] leading-none text-ink">
                 <Counter value={fig.value} decimals={fig.decimals} />
               </p>
               <p className="mt-2 font-semibold">{fig.label}</p>
@@ -152,7 +152,7 @@ export function Explorer() {
                   onChange={() => setGroup(g)} aria-label={groupLabel(g)}
                   className="peer absolute inset-0 h-full w-full cursor-pointer appearance-none rounded-[12px] opacity-0"
                 />
-                <span className="flex min-h-14 items-center justify-center rounded-[12px] border-2 border-charcoal bg-paper text-xl font-bold tabular-nums peer-checked:border-crimson peer-checked:bg-crimson peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-charcoal">
+                <span className="flex min-h-14 items-center justify-center rounded-[12px] border-2 border-charcoal bg-paper text-xl font-bold tabular-nums peer-checked:border-ink peer-checked:bg-ink peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-charcoal">
                   {groupText(g)}
                 </span>
               </label>

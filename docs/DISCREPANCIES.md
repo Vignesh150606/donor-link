@@ -236,3 +236,7 @@ Not built in Phase 3: a donor "edit my details" screen (the API `POST /api/donor
 ### D-34. The live screens are checked against mocked API replies only (Medium)
 
 `e2e/live-screens.spec.ts` renders `/app` and `/admin` with `page.route` mocks to prove no screen crashes on real-shaped data. It does not prove the real Worker and the real screens agree on field names; that is only covered by types and by hand testing after deploy.
+
+### D-35. Palette changed after Phase 3 (Low)
+
+Crimson-led palette replaced by ink blue and marigold to look different from the owner's "Get it" project (DESIGN.md, "Phase 4 palette change"). Earlier screenshots in `docs/screenshots` show the old colours until they are retaken in Phase 5. I have not seen "Get it", so the similarity is the owner's word.

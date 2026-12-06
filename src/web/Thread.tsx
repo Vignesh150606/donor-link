@@ -3,7 +3,7 @@ import { DropShape } from './art';
 import { useReducedMotion } from './ui';
 
 /**
- * The one scroll-driven moment: a crimson line fills down the page and a drop rides its end.
+ * The one scroll-driven moment: a ink line fills down the page and a drop rides its end.
  * Reduced motion: the line is fully drawn.
  */
 export function Thread({ children }: { children: ReactNode }) {

@@ -16,14 +16,16 @@ Tone: warm, plain, unhurried, never frightening. Editorial rather than app-like.
 
 | Token | Hex | Role |
 |---|---|---|
-| Paper | `#F8F4EE` | page background (warm off-white) |
-| Paper deep | `#EFE8DE` | panels, form fields |
-| Charcoal | `#2A2422` | text, footer background (13.95:1 on Paper) |
-| Charcoal soft | `#5B514D` | secondary text (7.02:1 on Paper) |
-| Crimson | `#A8102F` | the one accent: links, primary buttons, the thread (6.89:1 on Paper; white on it 7.55:1) |
-| Crimson deep | `#8C0C26` | hover/pressed (white on it 9.56:1) |
-| Plasma | `#E8D49A` / soft `#F4EACB` | straw-coloured highlights taken from real plasma (Charcoal on soft: 12.72:1) |
-| Saline | `#D9E5E3` | calm cool background for the self-check and explorer |
+| Paper | `#F3F5FA` | page background (cool off-white) |
+| Paper deep | `#E5E9F3` | panels, form fields |
+| Charcoal | `#1D2233` | text, footer background (14.49:1 on Paper) |
+| Charcoal soft | `#4C546B` | secondary text (6.91:1 on Paper) |
+| Ink | `#2A3590` | the one accent: links, primary buttons, the thread (9.58:1 on Paper; white on it 9.58:1) |
+| Ink deep | `#1E2870` | hover/pressed (white on it 12.09:1) |
+| Ink light | `#A9B4F5` | accent on dark backgrounds (7.93:1 on Charcoal) |
+| Blood | `#B3213C` / deep `#8A1830` | the drop mark, the red cell and the notification dot only (6.02:1 on Paper). Never a button, link or large area |
+| Plasma | `#F4B63F` / soft `#FCEBC0` | marigold highlights (Charcoal on soft: 13.38:1) |
+| Saline | `#D8EBE6` | calm cool background for the self-check and explorer (Charcoal on it 12.75:1) |
 
 Status chips always carry an icon and words, never colour alone:
 
@@ -34,7 +36,7 @@ Status chips always carry an icon and words, never colour alone:
 | Unavailable until DD Mon | `#4F4945` on `#E7E2DC` | 6.88:1 |
 | Never donated / awaiting confirmation | Charcoal outline on Paper | n/a |
 
-Dark mode (could-have): same tokens remapped; Crimson-light `#F26B83` on Charcoal is 5.25:1.
+Dark mode (could-have): same tokens remapped; Ink light `#A9B4F5` on Charcoal is 7.93:1.
 Avoided on purpose: terracotta/clay accents, purple gradients, glossy red, drop shadows on every card.
 
 ## Type
@@ -185,3 +187,7 @@ Practices 100, SEO 100; LCP 0.8 s, CLS 0.001, TBT 10 ms. Lab numbers on one mach
   with the thread.
 - Chose a crimson that reads blue-red rather than terracotta, and a straw "plasma" secondary taken
   from the subject, not from a trend palette.
+
+## Phase 4 palette change (2026-12-06)
+
+The owner's earlier project "Get it" looked too similar (crimson on warm off-white). DonorLink moved to **ink blue and marigold on cool paper**: fountain-pen ink and a highlighter, which suits a student project. Red is kept only for the drop, so the product is no longer red-led. That also helps the emblem rule: red on white is what the Red Cross emblem uses. Token names changed (`crimson` -> `ink`, new `blood`); every contrast above was computed on 2026-12-06. Status chip colours (green, amber, grey) are unchanged. Not checked: the palette against colour-blind simulation beyond the chips' icon-plus-words rule.

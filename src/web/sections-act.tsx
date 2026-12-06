@@ -39,10 +39,10 @@ function DateCalculator() {
         </div>
       </div>
       <div className="mt-5 min-h-16" aria-live="polite">
-        {problem && <p role="alert" className="font-semibold text-crimson-deep">That date is {problem === 'future' ? 'in the future' : 'not a real date'}. Enter the day you actually donated.</p>}
+        {problem && <p role="alert" className="font-semibold text-ink-deep">That date is {problem === 'future' ? 'in the future' : 'not a real date'}. Enter the day you actually donated.</p>}
         {next && wait <= 0 && <p className="text-xl font-semibold">Your waiting period is over. You can donate now, if you pass the checks on the day.</p>}
         {next && wait > 0 && (
-          <p className="text-xl font-semibold">You can donate again from <span className="text-crimson">{formatDate(next)}</span> <span className="font-normal text-charcoal-soft">({wait} day{wait === 1 ? '' : 's'} from today)</span>.</p>
+          <p className="text-xl font-semibold">You can donate again from <span className="text-ink">{formatDate(next)}</span> <span className="font-normal text-charcoal-soft">({wait} day{wait === 1 ? '' : 's'} from today)</span>.</p>
         )}
         {!date && <p className="text-charcoal-soft">Enter a date to see your next date.</p>}
       </div>
@@ -108,7 +108,7 @@ export function DonationDay() {
       <ol className="space-y-9">
         {donationDay.map((s, i) => (
           <li key={s.id} className="grid grid-cols-[2.75rem_1fr] gap-4">
-            <span className="grid h-11 w-11 place-items-center rounded-full bg-crimson font-display text-xl text-white" aria-hidden="true">{i + 1}</span>
+            <span className="grid h-11 w-11 place-items-center rounded-full bg-ink font-display text-xl text-white" aria-hidden="true">{i + 1}</span>
             <div>
               <h3 className="h3">{s.title}</h3>
               <p className="measure mt-1">{s.text}</p>
@@ -155,7 +155,7 @@ export function Myths() {
                 <button type="button" aria-expanded={isOpen} aria-controls={panel} onClick={() => setOpen(isOpen ? null : m.id)}
                   className="flex min-h-14 w-full cursor-pointer items-start justify-between gap-4 bg-transparent py-4 text-left">
                   <span className="font-display text-[clamp(1.25rem,1.1rem+0.7vw,1.5rem)] leading-snug">{m.myth}</span>
-                  <span aria-hidden="true" className="mt-1 flex-none text-sm font-semibold text-crimson">{isOpen ? 'Hide' : 'Fact'}</span>
+                  <span aria-hidden="true" className="mt-1 flex-none text-sm font-semibold text-ink">{isOpen ? 'Hide' : 'Fact'}</span>
                 </button>
               </h3>
               <div id={panel} role="region" aria-label={`Fact: ${m.myth}`} className="expand" data-open={isOpen}>
@@ -227,7 +227,7 @@ export function How() {
         <ol className="space-y-6">
           {ownPromises.map((p, i) => (
             <li key={p.id} className="grid grid-cols-[2.75rem_1fr] gap-4">
-              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-crimson font-display text-xl text-crimson" aria-hidden="true">{i + 1}</span>
+              <span className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink font-display text-xl text-ink" aria-hidden="true">{i + 1}</span>
               <p className="pt-2">{p.text}</p>
             </li>
           ))}
@@ -256,7 +256,7 @@ export function Faq() {
           <details key={q.id} className="group">
             <summary className="flex min-h-14 items-center justify-between gap-4 py-3">
               <h3 className="m-0 text-lg font-semibold leading-snug">{q.question}</h3>
-              <span aria-hidden="true" className="flex-none text-crimson group-open:rotate-180">▾</span>
+              <span aria-hidden="true" className="flex-none text-ink group-open:rotate-180">▾</span>
             </summary>
             <div className="measure pb-5">
               <p>{q.text}</p>
