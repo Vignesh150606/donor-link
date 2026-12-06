@@ -142,3 +142,9 @@ pnpm dlx wrangler@4.171.0 secret put ADMIN_EMAILS
 
 There are no users until students register: the coordinator page will show zero donors, and "New request" will say nobody can be asked. That is correct. Use the demo (`/demo`) to show a full story with fictional people.
 
+### Status of "Go live" (2026-12-06)
+
+Done: a separate Google Cloud project "DonorLink" with an External consent screen and a Web client (origins: the deployed address and `http://localhost:8787`); Worker secrets `GOOGLE_CLIENT_ID`, `ALLOWED_EMAIL_DOMAINS` (`*`, any Google account) and `ADMIN_EMAILS` (the owner's account) are set; `LIVE_MODE` is on and the Register buttons point at `/app`.
+
+**Not done: the Google app is in "Testing" mode.** Only accounts listed as test users (up to 100) can sign in; the owner's account is listed. To let anyone sign in, the app must be published ("Audience", then "Publish app"), and Google requires a homepage URL and a **privacy policy URL** on the consent screen's Branding page first. A privacy page does not exist yet (Phase 5). Until then, add each student as a test user in the Google Cloud console (Audience, Add users). Before the "unverified app" cap of 100 users is a problem, verification would be needed; unverified production apps are capped at 100 users (read on the console's Audience page, 2026-12-06).
+

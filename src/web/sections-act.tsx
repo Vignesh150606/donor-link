@@ -239,9 +239,9 @@ export function How() {
       <div className="measure mt-10 rounded-[20px] border-2 border-charcoal p-5 sm:p-6">
         <h3 className="h3">Our privacy promise</h3>
         <p className="mt-2">Only coordinators see your details. We never contact you during your waiting period. You can delete everything, any time.</p>
-        <p className="mt-4 font-semibold">Registration is not open yet.</p>
-        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. The live app is still being finished. You can try the practice demo now: every person in it is fictional.</p>
-        <p className="mt-4"><a className="btn btn-primary" href={routes.demo}>Try the demo</a></p>
+        <p className="mt-4 font-semibold">Registration is open.</p>
+        <p className="mt-1 text-charcoal-soft">DonorLink is a student project. Register with your Google account, or try the practice demo first: every person in it is fictional.</p>
+        <p className="mt-4 flex flex-wrap gap-3"><a className="btn btn-primary" href={routes.register}>Register as a donor</a><a className="btn btn-quiet" href={routes.demo}>Try the demo</a></p>
       </div>
     </Section>
   );

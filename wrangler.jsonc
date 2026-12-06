@@ -18,8 +18,7 @@
       "migrations_dir": "migrations"
     }
   ],
-  // "off" until Google sign-in is set up (secrets below). Then change to "on" and deploy again.
-  "vars": { "LIVE_MODE": "off" }
+  "vars": { "LIVE_MODE": "on" }
   // Secrets (never committed): GOOGLE_CLIENT_ID, ALLOWED_EMAIL_DOMAINS, ADMIN_EMAILS.
   // Locally they go in .dev.vars (see .dev.vars.example); on Cloudflare use `wrangler secret put`.
 }

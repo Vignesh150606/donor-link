@@ -53,8 +53,8 @@ export function SignIn({ onDone }: { onDone: () => void }) {
   if (busy) return <Busy error={busy} />;
   return (
     <section className={`${panel} max-w-xl`}>
-      <h1 className="h3">Sign in with your college account</h1>
-      <p className="mt-2">Only college Google accounts can use DonorLink. We use the sign-in to know who you are. We do not post anything.</p>
+      <h1 className="h3">Sign in with Google</h1>
+      <p className="mt-2">We use Google sign-in only to know who you are. We do not post anything or read your mail.</p>
       <div ref={holder} className="mt-4 min-h-11" />
       {message && <p role="alert" className="mt-3 font-semibold">{message}</p>}
     </section>

@@ -263,3 +263,7 @@ D-09 stays open. iOS delivers web push only to an installed Home Screen app, on 
 
 Owner's request (2026-12-06): not only the college domain. With `*`, any Google account with a verified email can sign in and register, so fake or non-student sign-ups are possible, and D-31 (claiming an imported record by knowing its phone number) now applies to anyone with a Google account. Coordinators stay limited to `ADMIN_EMAILS`. Phone numbers are not verified (no SMS). Mitigations: coordinators see everyone and can block; imported records need the claimant to match the phone. To go back to college-only, set the secret to the college domain; no code change.
 
+### D-42. Google app is in Testing mode, capped at 100 listed users (High)
+
+Sign-in works only for accounts added as test users in the Google Cloud console. Publishing needs a privacy policy URL (Phase 5 builds the page). Even published, an unverified app is capped at 100 users. Sign-in itself is still untested end to end: the button renders on the deployed page, but no account has completed sign-in yet (D-28 stays open until the owner does it once).
+
